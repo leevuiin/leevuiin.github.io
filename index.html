@@ -64,6 +64,19 @@
 .games-back:hover{text-decoration:underline}
 .word-game p,.word-game .key{font-size:14px;line-height:1.55}
 .word-game .board i{font-family:var(--folder-font);font-size:17px;font-weight:400}
+
+.word-game .key{gap:10px;justify-content:center;font-size:12px}
+.word-game .key span{color:#42525e}.key span:before{content:'';display:inline-block;width:8px;height:8px;border-radius:3px;background:var(--traffic-green);margin-right:4px}.key span:nth-child(2):before{background:var(--traffic-yellow)}.key span:nth-child(3):before{background:var(--traffic-red)}
+.jamo-keys{display:grid;gap:4px;margin:6px 0 12px}.jamo-row{display:flex;justify-content:center;flex-wrap:wrap;gap:3px}.jamo-key{display:grid;place-items:center;width:calc((100% - 27px)/10);max-width:32px;height:25px;background:#f2f6f9;color:#354751;border:1px solid #cdd7de;border-radius:5px;font:400 15px/1 var(--folder-font)}
+.jamo-key.exact{background:var(--traffic-green)}.jamo-key.near{background:var(--traffic-yellow)}.jamo-key.miss{background:var(--traffic-red)}
+@media(max-width:700px),(max-height:520px) and (pointer:coarse){
+ #games.playing-six{position:fixed;inset:auto!important;top:calc(var(--visible-top,0px) + env(safe-area-inset-top,0px) + 6px)!important;left:2.5%!important;transform:none!important;width:95%;max-width:none;height:auto;max-height:calc(var(--visible-height,100dvh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 12px);display:flex;flex-direction:column}
+ #games.playing-six .pane{flex:0 1 auto;min-height:0;height:auto;max-height:none;overflow-y:auto;overscroll-behavior:contain}
+ #games.playing-six .clip,#games.playing-six .resize-grip{display:none}
+ #games.playing-six .word-game{width:100%;padding:10px 12px}
+ #games.playing-six .guess input{font-size:16px}#games.playing-six .guess button{min-height:40px}
+ #games.playing-six .board{gap:3px;margin:6px 0}#games.playing-six .board i{height:clamp(21px,3.8dvh,27px)}
+}
 </style><!-- Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -180,7 +193,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section class="inside" id="projects" hidden><svg class="clip" aria-hidden="true" viewBox="-2 -6 111 84"><use href="#shell-seal"/></svg><div class="controls"><button class="close" aria-label="창 닫기" title="닫기"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M3 3l6 6m0-6L3 9"/></svg></span></button><button class="min" aria-label="최소화" title="최소화"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8"/></svg></span></button><button class="zoom" aria-label="확대 또는 복원" aria-pressed="false" title="확대 또는 복원"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8M6 2v8"/></svg></span></button></div><h2 tabindex="-1">Project</h2><div class="pane"><p class="pending-note">업데이트 예정</p></div></section>
 <section class="inside" id="research" hidden><svg class="clip" aria-hidden="true" viewBox="-2 -6 111 84"><use href="#shell-seal"/></svg><div class="controls"><button class="close" aria-label="창 닫기" title="닫기"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M3 3l6 6m0-6L3 9"/></svg></span></button><button class="min" aria-label="최소화" title="최소화"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8"/></svg></span></button><button class="zoom" aria-label="확대 또는 복원" aria-pressed="false" title="확대 또는 복원"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8M6 2v8"/></svg></span></button></div><h2 tabindex="-1">Research</h2><div class="pane"><p class="pending-note">업데이트 예정</p></div></section>
 <section class="inside" id="skills" hidden><svg class="clip" aria-hidden="true" viewBox="-2 -6 111 84"><use href="#shell-seal"/></svg><div class="controls"><button class="close" aria-label="창 닫기" title="닫기"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M3 3l6 6m0-6L3 9"/></svg></span></button><button class="min" aria-label="최소화" title="최소화"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8"/></svg></span></button><button class="zoom" aria-label="확대 또는 복원" aria-pressed="false" title="확대 또는 복원"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8M6 2v8"/></svg></span></button></div><h2 tabindex="-1">Skills</h2><div class="pane"><p class="pending-note">업데이트 예정</p></div></section>
-<section class="inside" id="about" hidden><svg class="clip" aria-hidden="true" viewBox="-2 -6 111 84"><use href="#shell-seal"/></svg><div class="controls"><button class="close" aria-label="창 닫기" title="닫기"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M3 3l6 6m0-6L3 9"/></svg></span></button><button class="min" aria-label="최소화" title="최소화"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8"/></svg></span></button><button class="zoom" aria-label="확대 또는 복원" aria-pressed="false" title="확대 또는 복원"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8M6 2v8"/></svg></span></button></div><h2 tabindex="-1">Profile</h2><div class="pane"><p class="pending-note">업데이트 예정</p></div></section><section class="inside" id="games" hidden><svg class="clip" aria-hidden="true" viewBox="-2 -6 111 84"><use href="#shell-seal"/></svg><div class="controls"><button class="close" aria-label="창 닫기" title="닫기"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M3 3l6 6m0-6L3 9"/></svg></span></button><button class="min" aria-label="최소화" title="최소화"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8"/></svg></span></button><button class="zoom" aria-label="확대 또는 복원" aria-pressed="false" title="확대 또는 복원"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8M6 2v8"/></svg></span></button></div><h2 tabindex="-1">Games</h2><div class="pane"><nav class="game-library" aria-label="게임 목록"><a href="#games/six" style="--fill:#a5d4f2;--tab:#7daaca"><svg viewBox="0 0 36 30" aria-hidden="true" shape-rendering="crispEdges"><path fill="#574454" d="M2 3h12v2h3v2h16v2h2v18h-2v2H2v-2H0V5h2z"/><path fill="var(--tab)" d="M2 5h11v2h3v2h16v4H2z"/><path fill="#fff6eb" d="M4 10h26v6H4z"/><path fill="var(--fill)" d="M2 13h31v13H2z"/><path fill="var(--tab)" d="M3 24h29v3H3z"/><path fill="#fff9f2" d="M4 14h25v1H4z"/></svg><span>오늘의 여섯 칸</span></a></nav><div class="word-game" lang="ko" hidden><a class="games-back" href="#games">‹ 게임 목록</a><h3 tabindex="-1">오늘의 여섯 칸</h3><p>자모 여섯 개로 된 낱말을 여섯 번 안에 맞혀봐.</p><div class="key"><span>● 제자리</span><span>◆ 다른 자리</span><span>– 없음</span></div><ol class="board" aria-label="시도 기록"></ol><form class="guess"><input aria-label="추측할 낱말" placeholder="낱말 입력 · 예: 당근" maxlength="8" autocomplete="off" spellcheck="false" required><button>확인</button></form><p role="status" class="game-status"></p></div></div></section>
+<section class="inside" id="about" hidden><svg class="clip" aria-hidden="true" viewBox="-2 -6 111 84"><use href="#shell-seal"/></svg><div class="controls"><button class="close" aria-label="창 닫기" title="닫기"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M3 3l6 6m0-6L3 9"/></svg></span></button><button class="min" aria-label="최소화" title="최소화"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8"/></svg></span></button><button class="zoom" aria-label="확대 또는 복원" aria-pressed="false" title="확대 또는 복원"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8M6 2v8"/></svg></span></button></div><h2 tabindex="-1">Profile</h2><div class="pane"><p class="pending-note">업데이트 예정</p></div></section><section class="inside" id="games" hidden><svg class="clip" aria-hidden="true" viewBox="-2 -6 111 84"><use href="#shell-seal"/></svg><div class="controls"><button class="close" aria-label="창 닫기" title="닫기"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M3 3l6 6m0-6L3 9"/></svg></span></button><button class="min" aria-label="최소화" title="최소화"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8"/></svg></span></button><button class="zoom" aria-label="확대 또는 복원" aria-pressed="false" title="확대 또는 복원"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8M6 2v8"/></svg></span></button></div><h2 tabindex="-1">Games</h2><div class="pane"><nav class="game-library" aria-label="게임 목록"><a href="#games/six" style="--fill:#a5d4f2;--tab:#7daaca"><svg viewBox="0 0 36 30" aria-hidden="true" shape-rendering="crispEdges"><path fill="#574454" d="M2 3h12v2h3v2h16v2h2v18h-2v2H2v-2H0V5h2z"/><path fill="var(--tab)" d="M2 5h11v2h3v2h16v4H2z"/><path fill="#fff6eb" d="M4 10h26v6H4z"/><path fill="var(--fill)" d="M2 13h31v13H2z"/><path fill="var(--tab)" d="M3 24h29v3H3z"/><path fill="#fff9f2" d="M4 14h25v1H4z"/></svg><span>오늘의 여섯 칸</span></a></nav><div class="word-game" lang="ko" hidden><a class="games-back" href="#games">‹ 게임 목록</a><h3 tabindex="-1">오늘의 여섯 칸</h3><p>오늘의 낱말을 맞혀봐. 기회는 6번!</p><ol class="board" aria-label="시도 기록"></ol><div class="key"><span>제자리</span><span>다른 자리</span><span>없음</span></div><div class="jamo-keys" role="group" aria-label="제출한 자모 기록"></div><form class="guess"><input aria-label="추측할 낱말" placeholder="낱말 입력 · 예: 당근" maxlength="8" autocomplete="off" spellcheck="false" required><button>확인</button></form><p role="status" class="game-status"></p></div></div></section>
 </main><script>
 const windows = [...document.querySelectorAll('.inside')];
 const dock = document.querySelector('.dock');
@@ -260,6 +273,7 @@ function enableDrag(w) {
 
 function showWindow(){
   const playingSix = location.hash === '#games/six';
+  document.getElementById('games').classList.toggle('playing-six',playingSix);
   const route = playingSix ? '#games' : location.hash;
   const next = windows.find(w => '#'+w.id === route);
   document.querySelector('.game-library').hidden = playingSix;
@@ -463,17 +477,38 @@ placeOnGround();
     return marks;
   }
   let day,answer,history;
+  const layout=['ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ','ㅁㄴㅇㄹㅎㅗㅓㅏㅣ','ㅋㅌㅊㅍㅠㅜㅡ'];
+  const rank={miss:1,near:2,exact:3}, labels={exact:'제자리',near:'다른 자리',miss:'없음'};
+  function drawKeys(best){
+    const keyboard=game.querySelector('.jamo-keys');
+    keyboard.replaceChildren();
+    const extra=[...best.keys()].filter(j=>!layout.join('').includes(j)).join('');
+    for(const chars of extra?[...layout,extra]:layout){
+      const row=document.createElement('div');row.className='jamo-row';
+      for(const j of chars){
+        const key=document.createElement('span'), mark=best.get(j);
+        key.textContent=j;key.className='jamo-key '+(mark||'');
+        key.setAttribute('aria-label',j+' '+(labels[mark]||'미사용'));
+        row.append(key);
+      }
+      keyboard.append(row);
+    }
+  }
   function render(){
+    const best=new Map();
     board.replaceChildren();
     for(let i=0;i<6;i++){
       const row=document.createElement('li'), word=history[i]||'', chars=letters(word), marks=score(word,answer);
       for(let j=0;j<6;j++){
         const cell=document.createElement('i');cell.textContent=chars[j]||'';
-        if(word){cell.className=marks[j];cell.setAttribute('aria-label',chars[j]+' '+({exact:'제자리',near:'다른 자리',miss:'없음'}[marks[j]]))}
+        if(word){
+          if((rank[best.get(chars[j])]||0)<rank[marks[j]])best.set(chars[j],marks[j]);
+          cell.className=marks[j];cell.setAttribute('aria-label',chars[j]+' '+({exact:'제자리',near:'다른 자리',miss:'없음'}[marks[j]]))}
         row.append(cell);
       }
       board.append(row);
     }
+    drawKeys(best);
     const won=history.includes(answer);
     form.hidden=won||history.length===6;
     status.textContent=won?history.length+'번 만에 맞혔어!':form.hidden?'오늘의 정답은 '+answer+'!':(history.length+1)+' / 6번째 시도';
@@ -492,5 +527,20 @@ placeOnGround();
     history.push(word);try{localStorage.setItem('seal-six-v1',JSON.stringify({day,rows:history}))}catch{}
     input.value='';render();if(!form.hidden)input.focus();
   });
+  const gameWindow=game.closest('.inside');
+  function fitGame(){
+    const viewport=window.visualViewport;
+    if(!viewport)return;
+    gameWindow.style.setProperty('--visible-height',viewport.height+'px');
+    gameWindow.style.setProperty('--visible-top',viewport.offsetTop+'px');
+    if(document.activeElement===input && matchMedia('(max-width:700px), (max-height:520px) and (pointer:coarse)').matches){
+      const pane=game.closest('.pane');
+      const clipped=form.getBoundingClientRect().bottom-pane.getBoundingClientRect().bottom+8;
+      if(clipped>0)pane.scrollTop+=clipped;
+    }
+  }
+  window.visualViewport?.addEventListener('resize',fitGame);
+  window.visualViewport?.addEventListener('scroll',fitGame);
+  fitGame();
   syncDay();window.addEventListener('hashchange',syncDay);window.addEventListener('focus',syncDay);
 })();</script></body></html>
