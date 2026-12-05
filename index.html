@@ -43,7 +43,7 @@
 }
 .inside h2{
   background:#f5f9fb;color:#415361;border-color:#d5e1e7;
-  font:400 15px/1.5 var(--folder-font);letter-spacing:.015em;
+  font:700 14px/1.5 var(--folder-font);letter-spacing:.015em;
 }
 .inside .pane{border-radius:0 0 12px 12px}
 .inside .pane:has(.pending-note),
@@ -55,7 +55,7 @@
 .inside p.pending-note{
   display:grid;place-content:center;min-height:clamp(128px,23vh,205px);height:100%;
   margin:0;padding:26px 18px;color:#405363;
-  font:400 18px/1.55 var(--folder-font);letter-spacing:0;
+  font:700 14px/1.55 var(--folder-font);letter-spacing:0;
 }
 .word-game{font-family:var(--folder-font);font-size:15px}
 .word-game h3{font-size:18px;font-weight:700;line-height:1.4}
@@ -93,12 +93,12 @@
 .tile-grid [data-level="1"]{background:#fffafa}.tile-grid [data-level="2"]{background:#fae6ed}.tile-grid [data-level="3"]{background:#f8c7d7}.tile-grid [data-level="4"]{background:#edabc7}.tile-grid [data-level="5"]{background:#d6bbe9}.tile-grid [data-level="6"]{background:#b5c9ed}.tile-grid [data-level="7"]{background:#9bd3dc}.tile-grid [data-level="8"]{background:#a0dbbe}.tile-grid [data-level="9"]{background:#ffe39d}.tile-grid [data-level="10"]{background:#f7c77a}.tile-grid [data-level="11"]{background:#975b79;color:white}
 .tile-status{min-height:1.5em}
 
-.game-intro{display:grid;justify-items:center;gap:6px;margin:0 0 13px;text-align:center}
-.game-intro h3{margin:0;font-size:19px;font-weight:700;line-height:1.3;letter-spacing:-.035em}
-.tile-game .game-intro h3{font:800 25px/1.1 Mona12,Arial,sans-serif;letter-spacing:-.045em;margin:0}
-.game-intro .rule-sample{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;color:#526674;font:400 13px/1.4 var(--folder-font)}
+.game-intro{display:grid;justify-items:center;gap:5px;margin:0 0 12px;text-align:center}
+.game-intro h3{margin:0;font-size:16px;font-weight:700;line-height:1.3;letter-spacing:-.035em}
+.tile-game .game-intro h3{font:700 18px/1.25 Mona12,Arial,sans-serif;letter-spacing:-.045em;margin:0}
+.game-intro .rule-sample{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;color:#425665;font:700 12px/1.5 var(--folder-font)}
 .sample-cells{display:flex;gap:2px}.rule-sample i{display:grid;place-items:center;width:19px;height:20px;background:#f2f7fa;border:1px solid #d3e1e8;border-radius:4px;color:#415666;font:inherit}
-.tile-game .rule-sample i{background:#fff7fa;border-color:#eed9e1;font:700 13px/1 Arial,sans-serif}.tile-game .rule-sample i:last-child{background:#f8e1eb}
+.tile-game .rule-sample i{background:#fff7fa;border-color:#eed9e1;font:700 12px/1 Arial,sans-serif}.tile-game .rule-sample i:last-child{background:#f8e1eb}
 
 .guess-count{display:flex;gap:5px;justify-content:center;padding:10px 0 2px}
 .guess-count i{width:12px;height:12px;border-radius:3px;background:#f9e3eb;border:1px solid #eacbd8}
@@ -107,6 +107,11 @@
 
 :root{--site-font:Mona12,SquareRound,Gowun,"Malgun Gothic",sans-serif}
 body,body *{font-family:var(--site-font)!important}
+.inside .pane{font-weight:700}
+.inside .games-back,.inside .guess button,.inside .tile-reset,.inside .tile-tools,.inside .game-status,.inside .tile-status,.inside .key,.inside .board i{font-weight:700}
+.inside .game-status,.inside .tile-status,.inside .tile-tools,.inside .tile-reset,.inside .guess button{font-size:12px}
+.inside .games-back{font-size:12px;padding:4px 0;margin-bottom:4px}
+.inside .game-library a{font-size:13px}
 </style><!-- Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
