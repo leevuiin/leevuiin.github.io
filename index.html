@@ -329,73 +329,100 @@ function lookToward(value){
   desiredTurn=Math.max(-1,Math.min(1,value));
   if(!turnFrame && Math.abs(desiredTurn-turn)>.002)turnFrame=requestAnimationFrame(easeTurn);
 }
-let target=null, frame=0, last=0;
+// The seal's belly meets the upper edge of the repeating mint scallops.
+const mintTile=146, mintCenter=24+mintTile/2;
+let pointerX=null, hold=null, falling=false, speedY=0, frame=0, previous=0;
+const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+function groundAt(x,width,height){
+  const center=x+width/2;
+  const phase=((center-mintCenter+mintTile/2)%mintTile+mintTile)%mintTile-mintTile/2;
+  const crest=46*Math.sqrt(1-(phase/82)**2);
+  return Math.max(0,desk.clientHeight-crest-height*80/84);
+}
+function placeOnGround(){
+  if(active || hold || falling)return;
+  const box=pet.getBoundingClientRect(), rect=desk.getBoundingClientRect();
+  const x=clamp(box.left-rect.left,0,desk.clientWidth-box.width);
+  pet.style.left=x+'px';
+  pet.style.top=groundAt(x,box.width,box.height)+'px';
+}
+function wake(){
+  if(!frame && !active && !hold)frame=requestAnimationFrame(tick);
+}
+function tick(now){
+  frame=0;
+  if(active || hold){previous=0;return}
+  const dt=clamp((now-(previous||now-16))/1000,0,.05);
+  previous=now;
+  const box=pet.getBoundingClientRect(), rect=desk.getBoundingClientRect();
+  let x=box.left-rect.left;
+  if(falling){
+    speedY+=1400*dt;
+    const ground=groundAt(x,box.width,box.height);
+    const y=Math.min(ground,box.top-rect.top+speedY*dt);
+    pet.style.top=y+'px';
+    if(y>=ground){
+      falling=false;
+      if(!calm.matches)pet.querySelector('.waddle').animate(
+        [{transform:'scale(1.055,.94)'},{transform:'scale(1,1)'}],
+        {duration:180,easing:'ease-out'});
+    }
+  }else if(pointerX!==null && !calm.matches){
+    const dx=clamp(pointerX-box.width/2,0,desk.clientWidth-box.width)-x;
+    lookToward((pointerX-x-box.width/2)/(box.width*.9));
+    if(Math.abs(dx)>1){
+      x+=Math.sign(dx)*Math.min(Math.abs(dx),dt*(68+16*Math.sin(now/105)));
+      pet.style.left=x+'px';
+      pet.style.top=groundAt(x,box.width,box.height)+'px';
+      pet.classList.add('moving');
+    }else{pet.classList.remove('moving');previous=0;return}
+  }else{previous=0;return}
+  wake();
+}
 function stopChase(){
+  pointerX=null;
   lookToward(0);
-  cancelAnimationFrame(frame);
-  frame=0; last=0; target=null;
-  desk.classList.remove('luring');
   pet.classList.remove('moving');
 }
-function crawl(now){
-  frame=0;
-  if(!target || active || calm.matches){stopChase();return}
-  const dt=Math.min((now-(last||now))/1000,0.05);
-  last=now;
-  const bounds = pet.getBoundingClientRect();
-  const surface = desk.getBoundingClientRect();
-  const x = bounds.left - surface.left;
-  const y = bounds.top - surface.top;
-  const dx=target.x-x,dy=target.y-y,d=Math.hypot(dx,dy);
-  const offset=target.pointerX-x-bounds.width/2;
-  lookToward(offset/(bounds.width*.9));
-  if(d<5){pet.classList.remove('moving');last=0;return}
-  const step=Math.min(d,dt*(68+16*Math.sin(now/105)));
-  pet.style.left=(x+step*dx/d)+'px';
-  pet.style.top=(y+step*dy/d)+'px';
-  pet.classList.add('moving');
-  frame=requestAnimationFrame(crawl);
-}
-let hold=null, restUntil=0;
 pet.addEventListener('pointerdown',e=>{
   if(hold || !e.isPrimary || e.button!==0 || active)return;
-  e.preventDefault();
-  stopChase();
+  e.preventDefault();stopChase();
+  falling=false;speedY=0;previous=0;
   const box=pet.getBoundingClientRect();
-  hold={id:e.pointerId, x:e.clientX-box.left, y:e.clientY-box.top};
+  hold={id:e.pointerId,x:e.clientX-box.left,y:e.clientY-box.top};
   pet.setPointerCapture(e.pointerId);
   pet.classList.add('held');
 });
 pet.addEventListener('pointermove',e=>{
   if(!hold || e.pointerId!==hold.id)return;
-  const area=desk.getBoundingClientRect(), box=pet.getBoundingClientRect();
-  pet.style.left=Math.max(0,Math.min(area.width-box.width,e.clientX-area.left-hold.x))+'px';
-  pet.style.top=Math.max(0,Math.min(area.height-box.height,e.clientY-area.top-hold.y))+'px';
+  const rect=desk.getBoundingClientRect(), box=pet.getBoundingClientRect();
+  const x=clamp(e.clientX-rect.left-hold.x,0,desk.clientWidth-box.width);
+  pet.style.left=x+'px';
+  pet.style.top=clamp(e.clientY-rect.top-hold.y,0,groundAt(x,box.width,box.height))+'px';
 });
 function dropPet(e){
   if(!hold || (e.pointerId!=null && e.pointerId!==hold.id))return;
-  const id=hold.id;
-  hold=null;
-  restUntil=performance.now()+900;
+  const id=hold.id;hold=null;
   pet.classList.remove('held');
   if(pet.hasPointerCapture(id))pet.releasePointerCapture(id);
+  if(active)return;
+  if(calm.matches){placeOnGround();return}
+  falling=true;speedY=0;previous=0;wake();
 }
 for(const type of ['pointerup','pointercancel','lostpointercapture'])pet.addEventListener(type,dropPet);
-for(const type of ['blur','hashchange','resize'])window.addEventListener(type,dropPet);
 desk.addEventListener('pointermove',e=>{
-  if(hold || performance.now()<restUntil)return;
-  if(e.pointerType!=='mouse'||active||calm.matches){stopChase();return}
-  const rect=desk.getBoundingClientRect();
-  const px=e.clientX-rect.left,py=e.clientY-rect.top;
-  const {width:w,height:h}=pet.getBoundingClientRect();
-  target={pointerX:px,x:Math.max(0,Math.min(desk.clientWidth-w,px-w/2)),y:Math.max(0,Math.min(desk.clientHeight-h,py-h/2))};
-  desk.classList.add('luring');
-  if(!frame)frame=requestAnimationFrame(crawl);
+  if(hold || active || e.pointerType!=='mouse' || calm.matches)return;
+  pointerX=e.clientX-desk.getBoundingClientRect().left;
+  wake();
 });
 desk.addEventListener('pointerleave',stopChase);
-window.addEventListener('hashchange',stopChase);
-window.addEventListener('blur',stopChase);
-window.addEventListener('resize',()=>{stopChase();pet.style.left='';pet.style.top=''});
+window.addEventListener('blur',e=>{stopChase();dropPet(e)});
+window.addEventListener('hashchange',e=>{
+  dropPet(e);stopChase();falling=false;previous=0;placeOnGround();
+});
+new ResizeObserver(placeOnGround).observe(desk);
+placeOnGround();
+
 
 (()=>{
   const game=document.querySelector('.word-game');
