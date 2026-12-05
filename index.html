@@ -43,7 +43,8 @@
   font:400 15px/1.5 var(--folder-font);letter-spacing:.015em;
 }
 .inside .pane{border-radius:0 0 12px 12px}
-.inside .pane:has(.pending-note){
+.inside .pane:has(.pending-note),
+.inside .pane:has(.game-library:not([hidden])){
   background-color:#fff;
   background-image:radial-gradient(circle,#dce6ec .8px,transparent 1px);
   background-size:16px 16px;
