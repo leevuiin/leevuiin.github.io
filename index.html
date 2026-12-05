@@ -155,7 +155,8 @@ function crawl(now){
   if(!target || active || calm.matches){stopChase();return}
   const dt=Math.min((now-(last||now))/1000,0.05);
   last=now;
-  const x=pet.offsetLeft,y=pet.offsetTop;
+  const x=pet.style.left ? parseFloat(pet.style.left) : pet.offsetLeft;
+  const y=pet.style.top ? parseFloat(pet.style.top) : pet.offsetTop;
   const dx=target.x-x,dy=target.y-y,d=Math.hypot(dx,dy);
   if(d<5){pet.classList.remove('moving');last=0;return}
   const step=Math.min(d,dt*(33+12*Math.sin(now/105)));
