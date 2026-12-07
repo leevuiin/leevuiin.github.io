@@ -701,7 +701,7 @@ placeOnGround();
       const tile=grid.children[src],target=grid.children[dest];
       tile.style.zIndex=1;
       const dx=target.offsetLeft-tile.offsetLeft,dy=target.offsetTop-tile.offsetTop;
-      return tile.animate([{transform:'translate(0,0)'},{transform:'translate('+dx+'px,'+dy+'px)'}],{duration:135,easing:'cubic-bezier(.22,.65,.32,1)',fill:'forwards'}).finished;
+      return tile.animate([{transform:'translate(0,0)'},{transform:'translate('+dx+'px,'+dy+'px)'}],{duration:120,easing:'linear',fill:'forwards'}).finished;
     });
     Promise.allSettled(motions).then(finish);
   }
