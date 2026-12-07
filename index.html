@@ -560,7 +560,7 @@ placeOnGround();
     const date=new Date(day*86400000).toISOString().slice(2,10).replaceAll('-','');
     const squares={exact:'🟩',near:'🟨',miss:'⬜️'};
     const rows=history.map(word=>score(word,answer).map(mark=>squares[mark]).join(''));
-    return '오늘의 여섯 칸 '+date+' '+history.length+'/6\n\n'+rows.join('\n')+'\n\nhttps://leevuiin.github.io/#games/six\n꒰ᐡ𓂂ฮ̴ ˛ ฮ̴𓂂ᐡ꒱';
+    return '오늘의 여섯 칸 '+date+' '+history.length+'/6\n\n'+rows.join('\n')+'\n\nhttps://leevuiin.github.io/#games/six 💗';
   }
   share.addEventListener('click',async()=>{
     syncDay();if(share.hidden)return;
