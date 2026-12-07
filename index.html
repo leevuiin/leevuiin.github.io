@@ -511,13 +511,15 @@ placeOnGround();
   const game=document.querySelector('.word-game');
   const form=game.querySelector('form'), input=form.querySelector('input');
   const board=game.querySelector('.board'), status=game.querySelector('[role=status]');
-  const words='당근 연필 풍선 장갑 반달 신발 공책 양말 상품 산책 방울 한글 단풍 물결 은빛 별빛 봄날 설탕 선물 명절 진주머니'.split(' ').filter(w=>letters(w).length===6);
+  const splitVowel={ㅐ:'ㅏㅣ',ㅒ:'ㅑㅣ',ㅔ:'ㅓㅣ',ㅖ:'ㅕㅣ',ㅘ:'ㅗㅏ',ㅙ:'ㅗㅏㅣ',ㅚ:'ㅗㅣ',ㅝ:'ㅜㅓ',ㅞ:'ㅜㅓㅣ',ㅟ:'ㅜㅣ',ㅢ:'ㅡㅣ'};
+  const words='당근 연필 풍선 장갑 반달 신발 희망 양말 상품 세상 방울 한글 단풍 물결 은빛 별빛 봄날 설탕 선물 명절'.split(' ').filter(w=>letters(w).length===6);
   function letters(word){
     const out=[];
     for(const c of word){
       const n=c.charCodeAt(0)-44032;
       if(n<0||n>=11172)return [];
-      out.push('ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor(n/588)],'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'[Math.floor(n/28)%21]);
+      const vowel='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'[Math.floor(n/28)%21];
+      out.push('ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor(n/588)],...(splitVowel[vowel]||vowel));
       if(n%28)out.push(' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'[n%28]);
     }
     return out;
@@ -529,7 +531,7 @@ placeOnGround();
     return marks;
   }
   let day,answer,history;
-  const layout=['ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ','ㅁㄴㅇㄹㅎㅗㅓㅏㅣ','ㅋㅌㅊㅍㅠㅜㅡ'];
+  const layout=['ㅂㅈㄷㄱㅅㅛㅕㅑ','ㅁㄴㅇㄹㅎㅗㅓㅏㅣ','ㅋㅌㅊㅍㅠㅜㅡ'];
   const rank={miss:1,near:2,exact:3}, labels={exact:'제자리',near:'다른 자리',miss:'없음'};
   function drawKeys(best){
     const keyboard=game.querySelector('.jamo-keys');
