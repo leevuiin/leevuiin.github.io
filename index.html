@@ -202,7 +202,13 @@ body,body *{font-family:var(--site-font)!important}
   100%{opacity:0;transform:translate(4px,1px) scale(1.23)}
 }
 @media(prefers-reduced-motion:reduce){
- .seal-grid .gone g{animation:none;display:none}
+ .seal-grid .gone .octo-turn{animation:none;transform:translate(17px,-3px) rotate(-13deg) scale(.79,.95)}
+ .seal-grid .gone .octo-snout{animation:none;transform:translate(21px,8px) rotate(-22deg)}
+ .seal-grid .gone .octo-anger{animation:none}
+ .seal-grid .gone .octo-head{animation:octo-still .95s both}
+ .seal-grid .gone .ink-jet{animation:octo-still .85s both}
+ .seal-grid .gone .ink-cloud{transform:translate(36px,-6px) scale(.55);animation:octo-still 1.2s both}
+ @keyframes octo-still{0%,75%{opacity:1}100%{opacity:0}}
 }
 .seal-grid .gone text{visibility:hidden}
 .seal-cover{position:absolute;inset:0;background:#eaf7ffab;display:grid;place-items:center}
@@ -941,11 +947,11 @@ placeOnGround();
   const reveal=document.getElementById('octo-reveal');
   function revealOctopus(tile){
     tile.classList.add('gone');
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const sprite=reveal.cloneNode(true);
     sprite.removeAttribute('id');
     tile.append(sprite);
-    sprite.querySelector('.ink-cloud').addEventListener('animationend',()=>sprite.remove(),{once:true});
+    // Clean up even if the browser suppresses animation events.
+    setTimeout(()=>sprite.remove(),1450);
   }
   function rectangle(a,b){
     const selected=[];
