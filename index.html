@@ -132,8 +132,23 @@ body,body *{font-family:var(--site-font)!important}
 .seal-field{position:relative;border-radius:10px;background:#def1fc;overflow:hidden;padding:4px}
 .seal-grid{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));grid-template-rows:repeat(10,auto);grid-auto-flow:column;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
 .seal-grid svg{display:block;width:100%;aspect-ratio:112/91;pointer-events:none}
-.seal-grid .picked{background:#b3d5ef}
-.seal-grid.ready .picked{background:#97dfba}
+.seal-selection{
+ position:absolute;pointer-events:none;box-sizing:border-box;border-radius:10px;
+ background:#73b8ed55;border:2px solid #629fd0;box-shadow:inset 0 1px 0 #ffffffad,0 2px 0 #447ea333;
+ opacity:0;transform:scale(.92);transition:opacity 85ms,transform 95ms ease-out;
+}
+.seal-selection.active{
+ opacity:1;transform:scale(1);
+ transition:inset 115ms cubic-bezier(.23,1.44,.42,1),opacity 55ms,transform 135ms cubic-bezier(.22,1.65,.45,1);
+}
+.seal-selection.ready{
+ background:#5ee1a34a;border-color:#3eac82;
+ animation:seal-squeeze 180ms ease-out;
+}
+@keyframes seal-squeeze{0%{scale:1}40%{scale:.955}75%{scale:1.018}100%{scale:1}}
+@media(prefers-reduced-motion:reduce){
+ .seal-selection,.seal-selection.active{transition:none;animation:none}
+}
 .seal-grid .gone>use{visibility:hidden}
 .seal-grid .octo-head{animation:octo-head .84s both}
 .seal-grid .octo-turn{animation:octo-turn .84s both}
@@ -347,6 +362,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div class="seal-clock"><div></div></div>
   <div class="seal-field">
     <div class="seal-grid" role="group" aria-label="동그라미 숫자판"></div>
+    <div class="seal-selection" aria-hidden="true"></div>
     <div class="seal-cover"><div>
       <svg class="seal-hug" viewBox="-3 -7 112 111" aria-hidden="true">
         <use href="#shell-seal"/>
@@ -905,22 +921,27 @@ placeOnGround();
     const y=Math.max(0,Math.min(.99999,(event.clientY-rect.top)/rect.height));
     return {row:Math.floor((portrait?y:x)*17),col:Math.floor((portrait?x:y)*10)};
   }
+  const selection=game.querySelector('.seal-selection');
   function clearSelection(){
-    grid.querySelectorAll('.picked').forEach(tile=>tile.classList.remove('picked'));
-    grid.classList.remove('ready');total.textContent='합 0';drag=null;
+    selection.classList.remove('active','ready');
+    total.textContent='합 0';
+    drag=null;
   }
   function select(event){
     const end=position(event);
     if(drag.end?.row===end.row&&drag.end.col===end.col)return;
     drag.end=end;
-    for(const index of drag.indices)grid.children[index].classList.remove('picked');
     drag.indices=rectangle(drag.origin,end);
-    drag.sum=0;
-    for(const index of drag.indices){
-      grid.children[index].classList.add('picked');
-      drag.sum+=values[index];
-    }
-    grid.classList.toggle('ready',drag.sum===10);
+    drag.sum=drag.indices.reduce((sum,index)=>sum+values[index],0);
+    const first=grid.children[drag.indices[0]].getBoundingClientRect();
+    const last=grid.children[drag.indices.at(-1)].getBoundingClientRect();
+    const field=selection.parentElement.getBoundingClientRect();
+    const edges=[first.top-field.top,field.right-last.right,field.bottom-last.bottom,first.left-field.left];
+    selection.style.inset=edges.map(edge=>(edge-1)+'px').join(' ');
+    // Place a new drag at its origin before animating subsequent edges.
+    if(!selection.classList.contains('active'))selection.getBoundingClientRect();
+    selection.classList.add('active');
+    selection.classList.toggle('ready',drag.sum===10);
     total.textContent='합 '+drag.sum;
   }
   function stop(finished){
