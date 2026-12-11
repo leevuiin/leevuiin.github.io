@@ -150,29 +150,29 @@ body,body *{font-family:var(--site-font)!important}
  .seal-selection,.seal-selection.active{transition:none;animation:none}
 }
 .seal-grid .gone>use{visibility:hidden}
-.seal-grid .octo-head{animation:octo-head .84s .34s both}
-.seal-grid .octo-turn{animation:octo-turn 1.18s linear both}
-.seal-grid .octo-snout{animation:octo-snout 1.18s linear both}
-.seal-grid .ink-jet{animation:ink-jet .84s .34s both;transform-origin:26px -14px}
-.seal-grid .ink-cloud{animation:ink-cloud 1.22s .34s both}
+.seal-grid .octo-head{animation:octo-head .84s .17s both}
+.seal-grid .octo-turn{animation:octo-turn 1s linear both}
+.seal-grid .octo-snout{animation:octo-snout 1s linear both}
+.seal-grid .ink-jet{animation:ink-jet .84s .17s both;transform-origin:26px -14px}
+.seal-grid .ink-cloud{animation:ink-cloud 1.22s .17s both}
 @keyframes octo-head{
   0%,72%{opacity:1}
   100%{opacity:0}
 }
-.seal-grid .octo-anger{animation:octo-anger .84s .34s both;transform-origin:-22px -21px}
+.seal-grid .octo-anger{animation:octo-anger .84s .17s both;transform-origin:-22px -21px}
 @keyframes octo-turn{
   0%{transform:translate(-12px,48px) rotate(-8deg) scale(.68,.34)}
-  22%{transform:translate(-6px,23px) rotate(-6deg) scale(.93,.78)}
-  43%{transform:translate(5px,4px) rotate(-20deg) scale(1,.96);animation-timing-function:ease-out}
-  72%,100%{transform:translate(12px,-12px) rotate(-45deg) scale(.86,.83)}
+  21%{transform:translate(-6px,23px) rotate(-6deg) scale(.93,.78)}
+  41%{transform:translate(5px,4px) rotate(-20deg) scale(1,.96);animation-timing-function:ease-out}
+  68%,100%{transform:translate(12px,-12px) rotate(-45deg) scale(.86,.83)}
 }
 @keyframes octo-snout{
   0%{transform:translate(-12px,54px) rotate(-8deg) scale(.32)}
-  22%{transform:translate(-7px,34px) rotate(-6deg) scale(.55)}
-  43%{transform:translate(7px,14px) rotate(-20deg) scale(.75);animation-timing-function:ease-out}
-  72%,74%{transform:translate(18px,-6px) rotate(-45deg)}
-  78%{transform:translate(19px,-7px) rotate(-45deg) scale(1.18,.96)}
-  85%,100%{transform:translate(16px,-4px) rotate(-45deg)}
+  21%{transform:translate(-7px,34px) rotate(-6deg) scale(.55)}
+  41%{transform:translate(7px,14px) rotate(-20deg) scale(.75);animation-timing-function:ease-out}
+  68%,71%{transform:translate(18px,-6px) rotate(-45deg)}
+  75%{transform:translate(19px,-7px) rotate(-45deg) scale(1.18,.96)}
+  83%,100%{transform:translate(16px,-4px) rotate(-45deg)}
 }
 @keyframes octo-anger{
   0%,48%{transform:scale(0)}
