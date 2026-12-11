@@ -150,30 +150,29 @@ body,body *{font-family:var(--site-font)!important}
  .seal-selection,.seal-selection.active{transition:none;animation:none}
 }
 .seal-grid .gone>use{visibility:hidden}
-.seal-grid .octo-head{animation:octo-head .84s both}
-.seal-grid .octo-turn{animation:octo-turn .84s both}
-.seal-grid .octo-snout{animation:octo-snout .84s both}
-.seal-grid .ink-jet{animation:ink-jet .84s both;transform-origin:26px -14px}
-.seal-grid .ink-cloud{animation:ink-cloud 1.22s both}
+.seal-grid .octo-head{animation:octo-head .84s .34s both}
+.seal-grid .octo-turn{animation:octo-turn 1.18s linear both}
+.seal-grid .octo-snout{animation:octo-snout 1.18s linear both}
+.seal-grid .ink-jet{animation:ink-jet .84s .34s both;transform-origin:26px -14px}
+.seal-grid .ink-cloud{animation:ink-cloud 1.22s .34s both}
 @keyframes octo-head{
   0%,72%{opacity:1}
   100%{opacity:0}
 }
-.seal-grid .octo-anger{animation:octo-anger .84s both;transform-origin:-22px -21px}
+.seal-grid .octo-anger{animation:octo-anger .84s .34s both;transform-origin:-22px -21px}
 @keyframes octo-turn{
   0%{transform:translate(-12px,48px) rotate(-8deg) scale(.68,.34)}
-  18%{transform:translate(-6px,23px) rotate(-6deg) scale(.93,.78)}
-  39%{transform:translate(6px,3px) rotate(-19deg) scale(1,.96)}
-  55%{transform:translate(13px,-13px) rotate(-48deg) scale(.83,.82)}
-  61%,100%{transform:translate(12px,-12px) rotate(-45deg) scale(.86,.83)}
+  22%{transform:translate(-6px,23px) rotate(-6deg) scale(.93,.78)}
+  43%{transform:translate(5px,4px) rotate(-20deg) scale(1,.96);animation-timing-function:ease-out}
+  72%,100%{transform:translate(12px,-12px) rotate(-45deg) scale(.86,.83)}
 }
 @keyframes octo-snout{
   0%{transform:translate(-12px,54px) rotate(-8deg) scale(.32)}
-  18%{transform:translate(-7px,34px) rotate(-6deg) scale(.55)}
-  39%{transform:translate(7px,14px) rotate(-19deg) scale(.75)}
-  55%,64%{transform:translate(18px,-6px) rotate(-45deg)}
-  69%{transform:translate(19px,-7px) rotate(-45deg) scale(1.18,.96)}
-  78%,100%{transform:translate(16px,-4px) rotate(-45deg)}
+  22%{transform:translate(-7px,34px) rotate(-6deg) scale(.55)}
+  43%{transform:translate(7px,14px) rotate(-20deg) scale(.75);animation-timing-function:ease-out}
+  72%,74%{transform:translate(18px,-6px) rotate(-45deg)}
+  78%{transform:translate(19px,-7px) rotate(-45deg) scale(1.18,.96)}
+  85%,100%{transform:translate(16px,-4px) rotate(-45deg)}
 }
 @keyframes octo-anger{
   0%,48%{transform:scale(0)}
@@ -912,14 +911,13 @@ placeOnGround();
     grid.innerHTML=values.map(value=>'<svg viewBox="-56 -45.5 112 91" aria-hidden="true"><use href="#octo-crown"/><text x="0" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="52" font-weight="800" fill="#35465b">'+value+'</text></svg>').join('');
   }
   const reveal=document.getElementById('octo-reveal');
-  function revealOctopus(tile,index){
+  function revealOctopus(tile){
     tile.classList.add('gone');
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const sprite=reveal.cloneNode(true);
     sprite.removeAttribute('id');
-    if(index%2)sprite.setAttribute('transform','scale(-1 1)');
     tile.append(sprite);
-    setTimeout(()=>sprite.remove(),1250);
+    sprite.querySelector('.ink-cloud').addEventListener('animationend',()=>sprite.remove(),{once:true});
   }
   function rectangle(a,b){
     const selected=[];
@@ -993,7 +991,7 @@ placeOnGround();
     if(drag.sum===10){
       for(const index of drag.indices){
         if(!values[index])continue;
-        values[index]=0;score++;revealOctopus(grid.children[index],index);
+        values[index]=0;score++;revealOctopus(grid.children[index]);
       }
       points.textContent=score;
     }
