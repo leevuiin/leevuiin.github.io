@@ -220,24 +220,41 @@ body,body *{font-family:var(--site-font)!important}
  .seal-cover :is(strong,button){grid-column:2}
 }
 .seal-start{font:inherit;color:inherit;padding:8px 18px;background:#e3f4ff;border:1px solid #a0bfd6;border-radius:8px;cursor:pointer}
-@media(max-width:600px) and (orientation:portrait){
- .seal-game{width:min(100%,max(260px,calc(72dvh - 150px)));padding:5px 8px 10px}
- .seal-grid{grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-flow:row;grid-template-rows:repeat(17,auto)}
-}
-@media (orientation:landscape) and (max-height:540px), (orientation:landscape) and (pointer:coarse) and (max-width:1024px){
- #games.playing-game:has(.seal-game:not([hidden])){position:fixed;inset:0!important;transform:none!important;margin:auto;width:calc(100% - 12px - env(safe-area-inset-left) - env(safe-area-inset-right));max-width:none;height:fit-content;max-height:calc(100dvh - 8px)}
- #games:has(.seal-game:not([hidden])) :is(.resize-grip,.clip){display:none}
- #games:has(.seal-game:not([hidden])) h2{padding-block:6px}
- #games:has(.seal-game:not([hidden])) .pane{height:auto;max-height:none}
- .seal-game{display:grid;width:min(100%,calc(209dvh - 8px));grid-template-columns:116px minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:7px 10px;padding:5px 8px;align-content:center}
- .seal-field{grid-column:2;grid-row:1/5;align-self:center}
- .seal-game .games-back{justify-self:center;align-self:end;margin:0;padding:0}
- .seal-game .game-intro{align-self:center;margin:0}
- .seal-game .rule-sample{word-break:keep-all;font-size:11px}
- .seal-stats{grid-template-columns:1fr;gap:4px;text-align:center;align-self:center}
- .seal-stats time{text-align:center}
- .seal-message,.seal-game .share-text{grid-column:1/-1}
- .seal-message:empty{display:none}
+@media (max-width:700px), (max-height:540px) and (orientation:landscape), (pointer:coarse) and (max-width:1024px){
+ #games.playing-game:has(.seal-game:not([hidden])){
+   position:fixed;inset:0!important;transform:none!important;margin:0;
+   width:100%;height:100dvh;max-width:none;max-height:none;display:flex;flex-direction:column;
+   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+   border:0;border-radius:0;box-shadow:none;background:white;
+ }
+ #games:has(.seal-game:not([hidden])) :is(.clip,.controls,h2,.resize-grip){display:none}
+ #games.playing-game:has(.seal-game:not([hidden])) .pane{
+   flex:1 1 0;min-height:0;max-height:none;padding:0;border-radius:0;overflow:hidden;
+ }
+ .seal-game{
+   display:grid;width:100%;height:100%;margin:0;padding:0;
+   grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);
+   grid-template-areas:"back stats" "intro intro" "clock clock" "field field";
+ }
+ .inside .seal-game .games-back{grid-area:back;align-self:center;padding:8px 12px;margin:0}
+ .seal-game .game-intro{grid-area:intro;gap:2px;margin:0 0 5px}
+ .seal-game:has(.seal-cover[hidden]) .game-intro{display:none}
+ .seal-stats{grid-area:stats;padding:0 12px;align-items:center}
+ .seal-clock{grid-area:clock;margin:0;height:4px;border-radius:0}
+ .seal-field{grid-area:field;min-height:0;min-width:0;border-radius:0;padding:2px}
+ .seal-grid{width:100%;height:100%;grid-template-rows:repeat(10,minmax(0,1fr))}
+ .seal-grid svg{height:100%;min-height:0;aspect-ratio:auto;overflow:visible}
+ .seal-game .share-text:not([hidden]),.seal-message:not(:empty){position:absolute;bottom:0;left:0;z-index:1;background:white}
+ @media (orientation:portrait){
+   .seal-grid{--portrait-board:1;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(17,minmax(0,1fr));grid-auto-flow:row}
+ }
+ @media (orientation:landscape){
+   .seal-game .game-intro{grid-area:back;position:absolute;left:50%;transform:translateX(-50%);top:42px;z-index:1;pointer-events:none;width:100%}
+   .seal-game .game-intro .rule-sample{display:none}
+   .seal-game .game-intro h3{font-size:14px}
+   .seal-game .seal-cover>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;padding:8px 12px;gap:10px}
+   .seal-game .seal-hug{width:50px}
+ }
 }
 </style><!-- Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
 
@@ -918,7 +935,7 @@ placeOnGround();
   }
   function draw(){
     values=newBoard();
-    grid.innerHTML=values.map(value=>'<svg viewBox="-56 -45.5 112 91" aria-hidden="true"><use href="#octo-crown"/><text x="0" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="52" font-weight="800" fill="#35465b">'+value+'</text></svg>').join('');
+    grid.innerHTML=values.map(value=>'<svg viewBox="-45.5 -45.5 91 91" aria-hidden="true"><use href="#octo-crown"/><text x="0" y="19" text-anchor="middle" font-family="Arial,sans-serif" font-size="52" font-weight="800" fill="#35465b">'+value+'</text></svg>').join('');
   }
   const reveal=document.getElementById('octo-reveal');
   function revealOctopus(tile){
@@ -938,7 +955,7 @@ placeOnGround();
   }
   function position(event){
     const rect=grid.getBoundingClientRect();
-    const portrait=rect.height>rect.width;
+    const portrait=getComputedStyle(grid).getPropertyValue('--portrait-board').trim()==='1';
     const x=Math.max(0,Math.min(.99999,(event.clientX-rect.left)/rect.width));
     const y=Math.max(0,Math.min(.99999,(event.clientY-rect.top)/rect.height));
     return {row:Math.floor((portrait?y:x)*17),col:Math.floor((portrait?x:y)*10)};
