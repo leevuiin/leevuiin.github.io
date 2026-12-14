@@ -1063,7 +1063,7 @@ placeOnGround();
     const angle = 2*Math.PI*i/64;
     const y = 91+42*Math.sin(angle);
     const x = 150+64*Math.cos(angle)*(1+.07*Math.sin(angle));
-    return {x,y,px:x,py:y,vx:0,vy:0};
+    return {x,y,px:x,py:y};
   });
   let frame=0, previous=0, scale=1, ox=0, oy=0;
   function size() {
@@ -1102,8 +1102,8 @@ placeOnGround();
     [[0,'#fff1b7'],[.24,'#ffdf92'],[.63,'#f5bd69'],[.89,'#dda15d'],[1,'#f6cb87']].forEach(([a,c])=>skin.addColorStop(a,c));
     ctx.fillStyle=skin;ctx.fillRect(-300,-300,900,800);
     const shine=vertices[43], width=Math.max(18,right.px-left.px);
-    glow(shine.px+width*.10,shine.py+height*.16,width*.19,height*.105,[[0,'#fffdf4ed'],[.5,'#fff7d8bd'],[1,'#fff5cd00']],-.32);
-    glow(right.px-width*.20,base.py-height*.21,width*.17,height*.13,[[0,'#fff0b78c'],[1,'#fff0b700']],-.45);
+    glow(shine.px+width*.10,shine.py+height*.16,width*.27,height*.19,[[0,'#fff9e2b0'],[.5,'#fff7d866'],[1,'#fff5cd00']],-.32);
+    glow(right.px-width*.20,base.py-height*.21,width*.20,height*.16,[[0,'#fff0b753'],[1,'#fff0b700']],-.45);
     for(const g of grips.values()){
       const depth=g.press;
       glow(g.x,g.y,13+7*depth,7+3*depth,[[0,'rgba(150,84,32,'+(.3*depth)+')'],[1,'#bf823900']]);
@@ -1113,23 +1113,43 @@ placeOnGround();
   }
   function tick(now){
     frame=0;
-    const dt=Math.min(2,Math.max(.25,(now-previous)/16.67||1));previous=now;
-    for(const g of grips.values())g.press=Math.min(1,.2+(now-g.start)/670);
+    const elapsed=Math.min(50,Math.max(1,now-previous));
+    previous=now;
+    const pulls=[];
+    let pressure=0;
+    for(const g of grips.values()){
+      const dx=g.x-g.ax, dy=g.y-g.ay;
+      const travel=Math.hypot(dx,dy);
+      g.press=Math.min(1,.12+(now-g.start)/580);
+      pressure=Math.max(pressure,g.press/(1+travel/21));
+      if(travel<.01)continue;
+      const ux=dx/travel, uy=dy/travel;
+      const radius=Math.hypot(64*ux,42*uy);
+      const edge=((g.ax-150)*ux+(g.ay-91)*uy)/radius;
+      const distance=43*Math.tanh(travel/49)*Math.max(.45,Math.min(1,.78+.22*edge));
+      pulls.push({ux,uy,radius,distance});
+    }
+    // Ease toward a bounded displacement field. No velocity accumulates on release.
+    const softness=grips.size ? 75 : (reduced.matches ? 130 : 440);
+    const blend=-Math.expm1(-elapsed/softness);
+    const count=Math.max(1,pulls.length);
     let moving=false;
     for(const p of vertices){
-      let x=p.x,y=p.y;
-      for(const g of grips.values()){
-        const dx=g.x-g.ax,dy=g.y-g.ay;
-        const influence=Math.exp(-((p.x-g.ax)**2+(p.y-g.ay)**2)/2200);
-        const squash=g.press/(1+Math.hypot(dx,dy)/15);
-        x+=(p.x-150)*.34*squash+dx*influence;
-        y+=(133-p.y)*.58*squash+dy*influence;
+      const rx=p.x-150, ry=p.y-91;
+      let x=p.x+rx*.30*pressure, y=p.y+(133-p.y)*.48*pressure;
+      for(const pull of pulls){
+        const {ux,uy,radius,distance}=pull;
+        const along=rx*ux+ry*uy;
+        const across=-rx*uy+ry*ux;
+        const t=Math.min(1,Math.max(0,(along/radius+1)/2));
+        const shift=distance*(.08+.92*t*t*(3-2*t));
+        const narrow=across*.18*(distance/43)*t;
+        x+=(ux*shift+uy*narrow)/count;
+        y+=(uy*shift-ux*narrow)/count;
       }
-      const damping=Math.pow(reduced.matches ? .56 : .72,dt);
-      p.vx=(p.vx+(x-p.px)*.17*dt)*damping;
-      p.vy=(p.vy+(y-p.py)*.17*dt)*damping;
-      p.px+=p.vx*dt;p.py+=p.vy*dt;
-      if(Math.abs(x-p.px)+Math.abs(y-p.py)+Math.abs(p.vx)+Math.abs(p.vy)>.025)moving=true;
+      p.px+=(x-p.px)*blend;
+      p.py+=(y-p.py)*blend;
+      if(Math.abs(x-p.px)+Math.abs(y-p.py)>.015)moving=true;
     }
     paint();if(grips.size||moving)frame=requestAnimationFrame(tick);
   }
@@ -1146,7 +1166,7 @@ placeOnGround();
   pad.onlostpointercapture=e=>{grips.delete(e.pointerId);wake();};
   pad.onkeydown=e=>{if(['Space','Enter'].includes(e.code)){e.preventDefault();if(!grips.has('key'))grab('key',{x:150,y:79});}};
   pad.onkeyup=e=>{if(['Space','Enter'].includes(e.code)){e.preventDefault();grips.delete('key');wake();}};
-  function reset(){grips.clear();cancelAnimationFrame(frame);frame=0;for(const p of vertices){p.px=p.x;p.py=p.y;p.vx=p.vy=0;}paint();}
+  function reset(){grips.clear();cancelAnimationFrame(frame);frame=0;for(const p of vertices){p.px=p.x;p.py=p.y;}paint();}
   window.addEventListener('blur',reset);window.addEventListener('hashchange',reset);
   pad.addEventListener('blur',()=>{if(grips.delete('key'))wake();});
   new ResizeObserver(size).observe(canvas);size();
