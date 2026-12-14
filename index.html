@@ -363,7 +363,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .clay-pad{display:grid;place-items:center;width:100%;height:clamp(145px,37dvh,310px);padding:0;border:1px solid #d2ddd9;border-radius:14px;background-color:#edf5ef;background-image:radial-gradient(#cfddd2 1px,transparent 1px);background-size:14px 14px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .clay-pad:active{cursor:grabbing}.clay-pad svg{width:100%;height:100%;overflow:hidden}.clay-pad:focus-visible{outline:2px solid #648aa0;outline-offset:2px}
 @media(max-height:480px){.clay-pad{height:42dvh}.clay-game .game-intro{margin:0}}
-</style><style>.clay-pad{background:radial-gradient(ellipse at 42% 38%,#fffdf8,#f5eee5);border-color:#e8dfd3}.clay-pad canvas{width:100%;height:100%;display:block;border-radius:inherit;image-rendering:auto;pointer-events:none}</style></head><body><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="shell-nacre" x2=".8" y2="1"><stop stop-color="#fff5f5"/><stop offset=".5" stop-color="#f8dce9"/><stop offset="1" stop-color="#ffc4d2"/></linearGradient>
+</style><style>.clay-pad{background:radial-gradient(ellipse at 42% 38%,#fffdf8,#f5eee5);border-color:#e8dfd3}.clay-pad canvas{width:100%;height:100%;display:block;border-radius:inherit;image-rendering:auto;pointer-events:none}</style><style>.clay-reform{display:block;margin:8px auto 0;padding:4px 12px;border:1px solid #d8cbbb;border-radius:12px;background:#fffcf6;color:#665849;font:700 12px/1.4 var(--folder-font);cursor:pointer}</style></head><body><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="shell-nacre" x2=".8" y2="1"><stop stop-color="#fff5f5"/><stop offset=".5" stop-color="#f8dce9"/><stop offset="1" stop-color="#ffc4d2"/></linearGradient>
 <g id="pearl-scallop" stroke-linejoin="round">
 <path d="M-4 6H4V9H5V11H-5V9H-4Z" fill="#e6b9c9" stroke="currentColor" stroke-width="1.3"/>
 <path d="M-2 9H3V7H6V5H9V3H12V1H14V-2H15V-5H13V-7H11V-9H8V-11H5V-12H2V-13H-1V-12H-4V-13H-7V-11H-9V-10H-12V-8H-14V-5H-15V-1H-13V2H-10V4H-7V6H-4V8H-2Z" fill="#f6d8e4" stroke="currentColor" stroke-width="1.5"/>
@@ -408,8 +408,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
 
-<section class="inside" id="games" hidden><svg class="clip" aria-hidden="true" viewBox="-2 -6 111 84"><use href="#shell-seal"/></svg><div class="controls"><button class="close" aria-label="창 닫기" title="닫기"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M3 3l6 6m0-6L3 9"/></svg></span></button><button class="min" aria-label="최소화" title="최소화"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8"/></svg></span></button><button class="zoom" aria-label="확대 또는 복원" aria-pressed="false" title="확대 또는 복원"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8M6 2v8"/></svg></span></button></div><h2 tabindex="-1">Games</h2><div class="pane"><nav class="game-library" aria-label="게임 목록"><a href="#games/six" style="--fill:#a5d4f2;--tab:#7daaca"><svg viewBox="0 0 36 30" aria-hidden="true" shape-rendering="crispEdges"><path fill="#574454" d="M2 3h12v2h3v2h16v2h2v18h-2v2H2v-2H0V5h2z"/><path fill="var(--tab)" d="M2 5h11v2h3v2h16v4H2z"/><path fill="#fff6eb" d="M4 10h26v6H4z"/><path fill="var(--fill)" d="M2 13h31v13H2z"/><path fill="var(--tab)" d="M3 24h29v3H3z"/><path fill="#fff9f2" d="M4 14h25v1H4z"/></svg><span>오늘의 여섯 칸</span></a><a href="#games/2048" style="--fill:#f5c4cf;--tab:#c18a9b"><svg viewBox="0 0 36 30" aria-hidden="true" shape-rendering="crispEdges"><path fill="#574454" d="M2 3h12v2h3v2h16v2h2v18h-2v2H2v-2H0V5h2z"/><path fill="var(--tab)" d="M2 5h11v2h3v2h16v4H2z"/><path fill="#fff6eb" d="M4 10h26v6H4z"/><path fill="var(--fill)" d="M2 13h31v13H2z"/><path fill="var(--tab)" d="M3 24h29v3H3z"/><path fill="#fff9f2" d="M4 14h25v1H4z"/></svg><span>2048</span></a><a href="#games/seals" style="--fill: #b6e4d2;--tab:#80b6a7"><svg viewBox="0 0 36 30" aria-hidden="true" shape-rendering="crispEdges"><path fill="#574454" d="M2 3h12v2h3v2h16v2h2v18h-2v2H2v-2H0V5h2z"/><path fill="var(--tab)" d="M2 5h11v2h3v2h16v4H2z"/><path fill="#fff6eb" d="M4 10h26v6H4z"/><path fill="var(--fill)" d="M2 13h31v13H2z"/><path fill="var(--tab)" d="M3 24h29v3H3z"/><path fill="#fff9f2" d="M4 14h25v1H4z"/></svg><span><span class="seal-title">무너지지마<span class="seal-emoji" aria-hidden="true">‼💢</span></span></span></a><a href="#games/clay" style="--fill:#efd49f;--tab:#bb976a"><svg viewBox="0 0 36 30" aria-hidden="true" shape-rendering="crispEdges"><path fill="#574454" d="M2 3h12v2h3v2h16v2h2v18h-2v2H2v-2H0V5h2z"/><path fill="var(--tab)" d="M2 5h11v2h3v2h16v4H2z"/><path fill="#fff6eb" d="M4 10h26v6H4z"/><path fill="var(--fill)" d="M2 13h31v13H2z"/><path fill="var(--tab)" d="M3 24h29v3H3z"/><path fill="#fff9f2" d="M4 14h25v1H4z"/></svg><span>오늘도 누룽지</span></a></nav><div class="clay-game" hidden><a class="games-back" href="#games">‹ 게임 목록</a><header class="game-intro"><h3 tabindex="-1">오늘도 누룽지</h3><p>꾹 누르고, 잡은 채로 쭈욱.</p></header>
-<button type="button" class="clay-pad" aria-label="꿀빛 말랑이. 잡아당기거나 스페이스 바를 꾹 눌러 보세요."><canvas aria-hidden="true"></canvas></button></div><div class="word-game" lang="ko" hidden><a class="games-back" href="#games">‹ 게임 목록</a><header class="game-intro"><h3 tabindex="-1">오늘의 여섯 칸</h3><p class="rule-sample" aria-label="예를 들어 당근은 ㄷ, ㅏ, ㅇ, ㄱ, ㅡ, ㄴ 여섯 칸이에요."><span>당근</span><span aria-hidden="true">→</span><span class="sample-cells"><i aria-hidden="true">ㄷ</i><i aria-hidden="true">ㅏ</i><i aria-hidden="true">ㅇ</i><i aria-hidden="true">ㄱ</i><i aria-hidden="true">ㅡ</i><i aria-hidden="true">ㄴ</i></span></p></header><ol class="board" aria-label="시도 기록"></ol><div class="key"><span>제자리</span><span>다른 자리</span><span>없음</span></div><div class="jamo-keys" role="group" aria-label="제출한 자모 기록"></div><form class="guess"><input aria-label="추측할 낱말" maxlength="8" autocomplete="off" spellcheck="false" required><button>확인</button></form><div class="guess-count" role="meter" aria-label="사용한 기회" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div><p role="status" class="game-status"></p><button type="button" class="six-share" hidden>결과 복사</button><textarea class="share-text" aria-label="복사할 결과" readonly hidden></textarea></div><div class="seal-game" lang="ko" hidden>
+<section class="inside" id="games" hidden><svg class="clip" aria-hidden="true" viewBox="-2 -6 111 84"><use href="#shell-seal"/></svg><div class="controls"><button class="close" aria-label="창 닫기" title="닫기"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M3 3l6 6m0-6L3 9"/></svg></span></button><button class="min" aria-label="최소화" title="최소화"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8"/></svg></span></button><button class="zoom" aria-label="확대 또는 복원" aria-pressed="false" title="확대 또는 복원"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8M6 2v8"/></svg></span></button></div><h2 tabindex="-1">Games</h2><div class="pane"><nav class="game-library" aria-label="게임 목록"><a href="#games/six" style="--fill:#a5d4f2;--tab:#7daaca"><svg viewBox="0 0 36 30" aria-hidden="true" shape-rendering="crispEdges"><path fill="#574454" d="M2 3h12v2h3v2h16v2h2v18h-2v2H2v-2H0V5h2z"/><path fill="var(--tab)" d="M2 5h11v2h3v2h16v4H2z"/><path fill="#fff6eb" d="M4 10h26v6H4z"/><path fill="var(--fill)" d="M2 13h31v13H2z"/><path fill="var(--tab)" d="M3 24h29v3H3z"/><path fill="#fff9f2" d="M4 14h25v1H4z"/></svg><span>오늘의 여섯 칸</span></a><a href="#games/2048" style="--fill:#f5c4cf;--tab:#c18a9b"><svg viewBox="0 0 36 30" aria-hidden="true" shape-rendering="crispEdges"><path fill="#574454" d="M2 3h12v2h3v2h16v2h2v18h-2v2H2v-2H0V5h2z"/><path fill="var(--tab)" d="M2 5h11v2h3v2h16v4H2z"/><path fill="#fff6eb" d="M4 10h26v6H4z"/><path fill="var(--fill)" d="M2 13h31v13H2z"/><path fill="var(--tab)" d="M3 24h29v3H3z"/><path fill="#fff9f2" d="M4 14h25v1H4z"/></svg><span>2048</span></a><a href="#games/seals" style="--fill: #b6e4d2;--tab:#80b6a7"><svg viewBox="0 0 36 30" aria-hidden="true" shape-rendering="crispEdges"><path fill="#574454" d="M2 3h12v2h3v2h16v2h2v18h-2v2H2v-2H0V5h2z"/><path fill="var(--tab)" d="M2 5h11v2h3v2h16v4H2z"/><path fill="#fff6eb" d="M4 10h26v6H4z"/><path fill="var(--fill)" d="M2 13h31v13H2z"/><path fill="var(--tab)" d="M3 24h29v3H3z"/><path fill="#fff9f2" d="M4 14h25v1H4z"/></svg><span><span class="seal-title">무너지지마<span class="seal-emoji" aria-hidden="true">‼💢</span></span></span></a><a href="#games/clay" style="--fill:#efd49f;--tab:#bb976a"><svg viewBox="0 0 36 30" aria-hidden="true" shape-rendering="crispEdges"><path fill="#574454" d="M2 3h12v2h3v2h16v2h2v18h-2v2H2v-2H0V5h2z"/><path fill="var(--tab)" d="M2 5h11v2h3v2h16v4H2z"/><path fill="#fff6eb" d="M4 10h26v6H4z"/><path fill="var(--fill)" d="M2 13h31v13H2z"/><path fill="var(--tab)" d="M3 24h29v3H3z"/><path fill="#fff9f2" d="M4 14h25v1H4z"/></svg><span>오늘도 누룽지</span></a></nav><div class="clay-game" hidden><a class="games-back" href="#games">‹ 게임 목록</a><header class="game-intro"><h3 tabindex="-1">오늘도 누룽지</h3><p>끝을 쭉 뽑아, 반으로 접어봐.</p></header>
+<button type="button" class="clay-pad" aria-label="버터빛 점토 슬라임. 잡아당기거나 스페이스 바를 꾹 눌러 보세요."><canvas aria-hidden="true"></canvas></button><button type="button" class="clay-reform">다시 뭉치기</button></div><div class="word-game" lang="ko" hidden><a class="games-back" href="#games">‹ 게임 목록</a><header class="game-intro"><h3 tabindex="-1">오늘의 여섯 칸</h3><p class="rule-sample" aria-label="예를 들어 당근은 ㄷ, ㅏ, ㅇ, ㄱ, ㅡ, ㄴ 여섯 칸이에요."><span>당근</span><span aria-hidden="true">→</span><span class="sample-cells"><i aria-hidden="true">ㄷ</i><i aria-hidden="true">ㅏ</i><i aria-hidden="true">ㅇ</i><i aria-hidden="true">ㄱ</i><i aria-hidden="true">ㅡ</i><i aria-hidden="true">ㄴ</i></span></p></header><ol class="board" aria-label="시도 기록"></ol><div class="key"><span>제자리</span><span>다른 자리</span><span>없음</span></div><div class="jamo-keys" role="group" aria-label="제출한 자모 기록"></div><form class="guess"><input aria-label="추측할 낱말" maxlength="8" autocomplete="off" spellcheck="false" required><button>확인</button></form><div class="guess-count" role="meter" aria-label="사용한 기회" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div><p role="status" class="game-status"></p><button type="button" class="six-share" hidden>결과 복사</button><textarea class="share-text" aria-label="복사할 결과" readonly hidden></textarea></div><div class="seal-game" lang="ko" hidden>
   <a class="games-back" href="#games">‹ 게임 목록</a>
   <header class="game-intro"><h3 tabindex="-1"><span class="seal-title">무너지지마<span class="seal-emoji" aria-hidden="true">‼💢</span></span></h3><p class="rule-sample">드래그해서 합이 10이 되면 ... 어라?<br>그냥 동그라미일까?</p></header>
   <div class="seal-stats"><span>점수 <b>0</b></span><output>합 0</output><time>2:00</time></div>
@@ -1054,121 +1054,126 @@ placeOnGround();
 })();
 </script><script>
 (() => {
-  const pad = document.querySelector('.clay-pad');
-  const canvas = pad.querySelector('canvas');
-  const ctx = canvas.getContext('2d');
-  const grips = new Map();
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const vertices = Array.from({length:64}, (_,i) => {
-    const angle = 2*Math.PI*i/64;
-    const y = 91+42*Math.sin(angle);
-    const x = 150+64*Math.cos(angle)*(1+.07*Math.sin(angle));
-    return {x,y,px:x,py:y};
-  });
+  const pad=document.querySelector('.clay-pad');
+  const canvas=pad.querySelector('canvas'), ctx=canvas.getContext('2d');
+  const grips=new Map(), dough=[];
+  const count=43, spacing=4.6;
   let frame=0, previous=0, scale=1, ox=0, oy=0;
-  function size() {
-    const box=canvas.getBoundingClientRect();
-    if (!box.width || !box.height) return;
+  function seed(){
+    dough.length=0;
+    for(let i=0;i<count;i++){
+      const t=i/(count-1);
+      dough.push({x:149-47*Math.cos(t*Math.PI*2.6),y:104-41*t+7*Math.sin(t*Math.PI*2.6),r:16,indent:0});
+    }
+  }
+  function size(){
+    const b=canvas.getBoundingClientRect();
+    if(!b.width||!b.height)return;
     const ratio=Math.min(devicePixelRatio||1,3);
-    canvas.width=Math.round(box.width*ratio);
-    canvas.height=Math.round(box.height*ratio);
-    scale=Math.min(box.width/300,box.height/165);
-    ox=(box.width-300*scale)/2; oy=(box.height-165*scale)/2;
-    ctx.setTransform(ratio*scale,0,0,ratio*scale,ratio*ox,ratio*oy);
-    paint();
+    canvas.width=Math.round(b.width*ratio);canvas.height=Math.round(b.height*ratio);
+    scale=Math.min(b.width/300,b.height/165);ox=(b.width-scale*300)/2;oy=(b.height-scale*165)/2;
+    ctx.setTransform(scale*ratio,0,0,scale*ratio,ox*ratio,oy*ratio);paint();
   }
-  function outline(){
-    const path=new Path2D(), last=vertices.at(-1), first=vertices[0];
-    path.moveTo((last.px+first.px)/2,(last.py+first.py)/2);
-    vertices.forEach((p,i)=>{
-      const n=vertices[(i+1)%vertices.length];
-      path.quadraticCurveTo(p.px,p.py,(p.px+n.px)/2,(p.py+n.py)/2);
-    });
-    path.closePath(); return path;
-  }
-  function glow(x,y,rx,ry,colors,angle=0){
-    ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(rx,ry);
-    const ink=ctx.createRadialGradient(0,0,0,0,0,1);
-    colors.forEach(([offset,color])=>ink.addColorStop(offset,color));
-    ctx.fillStyle=ink;ctx.fillRect(-1,-1,2,2);ctx.restore();
+  // Overlapping sweeps give the folded strand a continuous, rounded surface.
+  function strand(offset, thickness, color){
+    ctx.fillStyle=color;
+    for(let i=0;i<count;i++){
+      const p=dough[i],radius=p.r*thickness;
+      ctx.beginPath();ctx.arc(p.x,p.y+offset,radius,0,Math.PI*2);ctx.fill();
+      if(!i)continue;
+      const q=dough[i-1],dx=p.x-q.x,dy=p.y-q.y,len=Math.hypot(dx,dy)||1;
+      const nx=-dy/len,ny=dx/len,qr=q.r*thickness;
+      ctx.beginPath();ctx.moveTo(q.x+nx*qr,q.y+offset+ny*qr);
+      ctx.lineTo(p.x+nx*radius,p.y+offset+ny*radius);ctx.lineTo(p.x-nx*radius,p.y+offset-ny*radius);
+      ctx.lineTo(q.x-nx*qr,q.y+offset-ny*qr);ctx.closePath();ctx.fill();
+    }
   }
   function paint(){
     ctx.save();ctx.resetTransform();ctx.clearRect(0,0,canvas.width,canvas.height);ctx.restore();
-    const top=vertices[48],left=vertices[32],right=vertices[0],base=vertices[16];
-    const path=outline(), height=Math.max(15,base.py-top.py);
-    glow(150,135,68,8,[[0,'#a7815260'],[.65,'#b9956938'],[1,'#b9956900']]);
-    ctx.save();ctx.clip(path);
-    const skin=ctx.createLinearGradient(0,top.py,0,top.py+height);
-    [[0,'#fff1b7'],[.24,'#ffdf92'],[.63,'#f5bd69'],[.89,'#dda15d'],[1,'#f6cb87']].forEach(([a,c])=>skin.addColorStop(a,c));
-    ctx.fillStyle=skin;ctx.fillRect(-300,-300,900,800);
-    const shine=vertices[43], width=Math.max(18,right.px-left.px);
-    glow(shine.px+width*.10,shine.py+height*.16,width*.27,height*.19,[[0,'#fff9e2b0'],[.5,'#fff7d866'],[1,'#fff5cd00']],-.32);
-    glow(right.px-width*.20,base.py-height*.21,width*.20,height*.16,[[0,'#fff0b753'],[1,'#fff0b700']],-.45);
-    for(const g of grips.values()){
-      const depth=g.press;
-      glow(g.x,g.y,13+7*depth,7+3*depth,[[0,'rgba(150,84,32,'+(.3*depth)+')'],[1,'#bf823900']]);
-      glow(g.x,g.y+5,10,3,[[0,'rgba(255,250,221,'+(.58*depth)+')'],[1,'#fffadd00']]);
+    strand(3,1.02,'#ddd0bc');
+    strand(1,1,'#d7aa76');
+    const ys=dough.map(p=>p.y);
+    const skin=ctx.createLinearGradient(0,Math.min(...ys)-17,0,Math.max(...ys)+16);
+    skin.addColorStop(0,'#fff1c8');skin.addColorStop(.52,'#f8dba8');skin.addColorStop(1,'#ebc496');
+    strand(0,.96,skin);
+    // A soft highlight follows the centreline, including overlaps after a fold.
+    ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+    for(const [width,color] of [[8,'#fff3d51a'],[4,'#fff3d528']]){
+      ctx.beginPath();ctx.moveTo(dough[0].x,dough[0].y-5);
+      for(let i=1;i<count-1;i++){
+        const p=dough[i],q=dough[i+1];ctx.quadraticCurveTo(p.x,p.y-5,(p.x+q.x)/2,(p.y+q.y)/2-5);
+      }
+      ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+    }ctx.restore();
+    for(const p of dough){
+      if(p.indent<.015)continue;
+      ctx.save();ctx.translate(p.x,p.y);ctx.scale(1,.64);
+      const shade=ctx.createRadialGradient(0,0,0,0,0,p.r*.82);
+      shade.addColorStop(0,'rgba(162,111,72,'+p.indent*.32+')');shade.addColorStop(1,'#be905b00');
+      ctx.fillStyle=shade;ctx.fillRect(-p.r,-p.r,2*p.r,2*p.r);ctx.restore();
     }
-    ctx.restore();
+  }
+  function nearest(x,y){
+    let best=-1, distance=Infinity;
+    dough.forEach((p,i)=>{const d=Math.hypot(x-p.x,y-p.y);if(d<=p.r+2&&d<distance){distance=d;best=i;}});
+    return best;
   }
   function tick(now){
-    frame=0;
-    const elapsed=Math.min(50,Math.max(1,now-previous));
-    previous=now;
-    const pulls=[];
-    let pressure=0;
-    for(const g of grips.values()){
-      const dx=g.x-g.ax, dy=g.y-g.ay;
-      const travel=Math.hypot(dx,dy);
-      g.press=Math.min(1,.12+(now-g.start)/580);
-      pressure=Math.max(pressure,g.press/(1+travel/21));
-      if(travel<.01)continue;
-      const ux=dx/travel, uy=dy/travel;
-      const radius=Math.hypot(64*ux,42*uy);
-      const edge=((g.ax-150)*ux+(g.ay-91)*uy)/radius;
-      const distance=43*Math.tanh(travel/49)*Math.max(.45,Math.min(1,.78+.22*edge));
-      pulls.push({ux,uy,radius,distance});
-    }
-    // Ease toward a bounded displacement field. No velocity accumulates on release.
-    const softness=grips.size ? 75 : (reduced.matches ? 130 : 440);
-    const blend=-Math.expm1(-elapsed/softness);
-    const count=Math.max(1,pulls.length);
+    frame=0;const dt=Math.min(40,Math.max(1,now-previous));previous=now;
     let moving=false;
-    for(const p of vertices){
-      const rx=p.x-150, ry=p.y-91;
-      let x=p.x+rx*.30*pressure, y=p.y+(133-p.y)*.48*pressure;
-      for(const pull of pulls){
-        const {ux,uy,radius,distance}=pull;
-        const along=rx*ux+ry*uy;
-        const across=-rx*uy+ry*ux;
-        const t=Math.min(1,Math.max(0,(along/radius+1)/2));
-        const shift=distance*(.08+.92*t*t*(3-2*t));
-        const narrow=across*.18*(distance/43)*t;
-        x+=(ux*shift+uy*narrow)/count;
-        y+=(uy*shift-ux*narrow)/count;
-      }
-      p.px+=(x-p.px)*blend;
-      p.py+=(y-p.py)*blend;
-      if(Math.abs(x-p.px)+Math.abs(y-p.py)>.015)moving=true;
+    const pins=new Set();
+    for(const g of grips.values()){
+      pins.add(g.index);
+      const p=dough[g.index],dx=g.x-g.offsetX-p.x,dy=g.y-g.offsetY-p.y;
+      const follow=-Math.expm1(-dt/32);
+      dough.forEach((q,i)=>{
+        const weight=Math.exp(-((i-g.index)**2)/28);
+        q.x+=dx*follow*weight;q.y+=dy*follow*weight;
+      });
+      p.indent=Math.min(1,p.indent+dt/380);
     }
-    paint();if(grips.size||moving)frame=requestAnimationFrame(tick);
+    // Only taut links pull a neighbour. Loose folds keep the position they were kneaded into.
+    for(let pass=0;pass<5;pass++){
+      for(let j=1;j<count;j++){
+        const i=pass%2?count-j:j,p=dough[i-1],q=dough[i];
+        const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy);
+        const limit=grips.size?8.4:7.9;
+        if(d<=limit+.015)continue;
+        const mobilityA=pins.has(i-1)?0:1,mobilityB=pins.has(i)?0:1;
+        const factor=(d-limit)/d*(1-Math.exp(-dt/(grips.size?22:220)))/(mobilityA+mobilityB||1);
+        p.x+=dx*factor*mobilityA;p.y+=dy*factor*mobilityA;
+        q.x-=dx*factor*mobilityB;q.y-=dy*factor*mobilityB;
+        if(mobilityA+mobilityB)moving=true;
+      }
+    }
+    dough.forEach((p,i)=>{
+      const q=dough[Math.max(0,i-1)],n=dough[Math.min(count-1,i+1)];
+      const len=(Math.hypot(p.x-q.x,p.y-q.y)+Math.hypot(p.x-n.x,p.y-n.y))/(i===0||i===count-1?1:2);
+      if(!pins.has(i))p.indent*=Math.exp(-dt/600);
+      const radius=Math.min(18,16*Math.sqrt(spacing/Math.max(3,len)))+p.indent*2;
+      p.r+=(radius-p.r)*(-Math.expm1(-dt/100));
+      if(Math.abs(radius-p.r)>.03||p.indent>.015)moving=true;
+    });
+    paint();if(moving||grips.size)frame=requestAnimationFrame(tick);
   }
   function wake(){if(!frame){previous=performance.now();frame=requestAnimationFrame(tick);}}
   function point(e){const b=canvas.getBoundingClientRect();return {x:(e.clientX-b.left-ox)/scale,y:(e.clientY-b.top-oy)/scale};}
-  function grab(id,p){grips.set(id,{...p,ax:p.x,ay:p.y,press:.2,start:performance.now()});wake();}
+  function take(id,x,y,i){grips.set(id,{x,y,index:i,offsetX:x-dough[i].x,offsetY:y-dough[i].y});wake();}
   pad.onpointerdown=e=>{
     if(e.button!==0)return;
-    const p=point(e);
-    ctx.save();ctx.resetTransform();const inside=ctx.isPointInPath(outline(),p.x,p.y);ctx.restore();
-    if(!inside)return;pad.setPointerCapture(e.pointerId);grab(e.pointerId,p);
+    const {x,y}=point(e),i=nearest(x,y);if(i<0)return;
+    pad.setPointerCapture(e.pointerId);take(e.pointerId,x,y,i);
   };
-  pad.onpointermove=e=>{const g=grips.get(e.pointerId);if(g){const p=point(e);g.x=Math.max(8,Math.min(292,p.x));g.y=Math.max(8,Math.min(157,p.y));}};
+  pad.onpointermove=e=>{const g=grips.get(e.pointerId);if(!g)return;const p=point(e);
+    g.x=Math.max(18,Math.min(282,p.x-g.offsetX))+g.offsetX;
+    g.y=Math.max(18,Math.min(147,p.y-g.offsetY))+g.offsetY;
+  };
   pad.onlostpointercapture=e=>{grips.delete(e.pointerId);wake();};
-  pad.onkeydown=e=>{if(['Space','Enter'].includes(e.code)){e.preventDefault();if(!grips.has('key'))grab('key',{x:150,y:79});}};
-  pad.onkeyup=e=>{if(['Space','Enter'].includes(e.code)){e.preventDefault();grips.delete('key');wake();}};
-  function reset(){grips.clear();cancelAnimationFrame(frame);frame=0;for(const p of vertices){p.px=p.x;p.py=p.y;}paint();}
-  window.addEventListener('blur',reset);window.addEventListener('hashchange',reset);
-  pad.addEventListener('blur',()=>{if(grips.delete('key'))wake();});
-  new ResizeObserver(size).observe(canvas);size();
-})();
-</script></body></html>
+  pad.onkeydown=e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();if(!grips.has('key')){const i=21;take('key',dough[i].x,dough[i].y,i);}}};
+  pad.onkeyup=e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();grips.delete('key');wake();}};
+  function release(){grips.clear();wake();}
+  window.addEventListener('blur',release);pad.addEventListener('blur',release);
+  window.addEventListener('hashchange',()=>{grips.clear();cancelAnimationFrame(frame);frame=0;if(location.hash==='#games/clay')wake();});
+  document.querySelector('.clay-reform').onclick=()=>{grips.clear();seed();wake();};
+  seed();new ResizeObserver(size).observe(canvas);size();
+})();</script></body></html>
