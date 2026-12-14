@@ -363,7 +363,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .clay-pad{display:grid;place-items:center;width:100%;height:clamp(145px,37dvh,310px);padding:0;border:1px solid #d2ddd9;border-radius:14px;background-color:#edf5ef;background-image:radial-gradient(#cfddd2 1px,transparent 1px);background-size:14px 14px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .clay-pad:active{cursor:grabbing}.clay-pad svg{width:100%;height:100%;overflow:hidden}.clay-pad:focus-visible{outline:2px solid #648aa0;outline-offset:2px}
 @media(max-height:480px){.clay-pad{height:42dvh}.clay-game .game-intro{margin:0}}
-</style></head><body><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="shell-nacre" x2=".8" y2="1"><stop stop-color="#fff5f5"/><stop offset=".5" stop-color="#f8dce9"/><stop offset="1" stop-color="#ffc4d2"/></linearGradient>
+</style><style>.clay-pad{background:radial-gradient(ellipse at 42% 38%,#fffdf8,#f5eee5);border-color:#e8dfd3}.clay-pad canvas{width:100%;height:100%;display:block;border-radius:inherit;image-rendering:auto;pointer-events:none}</style></head><body><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="shell-nacre" x2=".8" y2="1"><stop stop-color="#fff5f5"/><stop offset=".5" stop-color="#f8dce9"/><stop offset="1" stop-color="#ffc4d2"/></linearGradient>
 <g id="pearl-scallop" stroke-linejoin="round">
 <path d="M-4 6H4V9H5V11H-5V9H-4Z" fill="#e6b9c9" stroke="currentColor" stroke-width="1.3"/>
 <path d="M-2 9H3V7H6V5H9V3H12V1H14V-2H15V-5H13V-7H11V-9H8V-11H5V-12H2V-13H-1V-12H-4V-13H-7V-11H-9V-10H-12V-8H-14V-5H-15V-1H-13V2H-10V4H-7V6H-4V8H-2Z" fill="#f6d8e4" stroke="currentColor" stroke-width="1.5"/>
@@ -408,8 +408,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
 
-<section class="inside" id="games" hidden><svg class="clip" aria-hidden="true" viewBox="-2 -6 111 84"><use href="#shell-seal"/></svg><div class="controls"><button class="close" aria-label="창 닫기" title="닫기"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M3 3l6 6m0-6L3 9"/></svg></span></button><button class="min" aria-label="최소화" title="최소화"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8"/></svg></span></button><button class="zoom" aria-label="확대 또는 복원" aria-pressed="false" title="확대 또는 복원"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8M6 2v8"/></svg></span></button></div><h2 tabindex="-1">Games</h2><div class="pane"><nav class="game-library" aria-label="게임 목록"><a href="#games/six" style="--fill:#a5d4f2;--tab:#7daaca"><svg viewBox="0 0 36 30" aria-hidden="true" shape-rendering="crispEdges"><path fill="#574454" d="M2 3h12v2h3v2h16v2h2v18h-2v2H2v-2H0V5h2z"/><path fill="var(--tab)" d="M2 5h11v2h3v2h16v4H2z"/><path fill="#fff6eb" d="M4 10h26v6H4z"/><path fill="var(--fill)" d="M2 13h31v13H2z"/><path fill="var(--tab)" d="M3 24h29v3H3z"/><path fill="#fff9f2" d="M4 14h25v1H4z"/></svg><span>오늘의 여섯 칸</span></a><a href="#games/2048" style="--fill:#f5c4cf;--tab:#c18a9b"><svg viewBox="0 0 36 30" aria-hidden="true" shape-rendering="crispEdges"><path fill="#574454" d="M2 3h12v2h3v2h16v2h2v18h-2v2H2v-2H0V5h2z"/><path fill="var(--tab)" d="M2 5h11v2h3v2h16v4H2z"/><path fill="#fff6eb" d="M4 10h26v6H4z"/><path fill="var(--fill)" d="M2 13h31v13H2z"/><path fill="var(--tab)" d="M3 24h29v3H3z"/><path fill="#fff9f2" d="M4 14h25v1H4z"/></svg><span>2048</span></a><a href="#games/seals" style="--fill: #b6e4d2;--tab:#80b6a7"><svg viewBox="0 0 36 30" aria-hidden="true" shape-rendering="crispEdges"><path fill="#574454" d="M2 3h12v2h3v2h16v2h2v18h-2v2H2v-2H0V5h2z"/><path fill="var(--tab)" d="M2 5h11v2h3v2h16v4H2z"/><path fill="#fff6eb" d="M4 10h26v6H4z"/><path fill="var(--fill)" d="M2 13h31v13H2z"/><path fill="var(--tab)" d="M3 24h29v3H3z"/><path fill="#fff9f2" d="M4 14h25v1H4z"/></svg><span><span class="seal-title">무너지지마<span class="seal-emoji" aria-hidden="true">‼💢</span></span></span></a><a href="#games/clay" style="--fill:#efd49f;--tab:#bb976a"><svg viewBox="0 0 36 30" aria-hidden="true" shape-rendering="crispEdges"><path fill="#574454" d="M2 3h12v2h3v2h16v2h2v18h-2v2H2v-2H0V5h2z"/><path fill="var(--tab)" d="M2 5h11v2h3v2h16v4H2z"/><path fill="#fff6eb" d="M4 10h26v6H4z"/><path fill="var(--fill)" d="M2 13h31v13H2z"/><path fill="var(--tab)" d="M3 24h29v3H3z"/><path fill="#fff9f2" d="M4 14h25v1H4z"/></svg><span>오늘도 누룽지</span></a></nav><div class="clay-game" hidden><a class="games-back" href="#games">‹ 게임 목록</a><header class="game-intro"><h3 tabindex="-1">오늘도 누룽지</h3><p>콕 누르고, 볼을 쭉 당겨봐.</p></header>
-<button type="button" class="clay-pad" aria-label="점토 물개 누르기. 스페이스 바를 길게 눌러도 돼요."><svg viewBox="0 0 200 118" aria-hidden="true"><ellipse cx="100" cy="97" rx="56" ry="5" fill="#b9c7b9" opacity=".38"/><g transform="translate(47 22)"><g class="clay-shape"><use href="#clay-model"/><g class="clay-marks"></g><g class="clay-pin"><use href="#pearl-scallop" transform="translate(73 14) rotate(19) scale(.84)"/></g></g></g></svg></button></div><div class="word-game" lang="ko" hidden><a class="games-back" href="#games">‹ 게임 목록</a><header class="game-intro"><h3 tabindex="-1">오늘의 여섯 칸</h3><p class="rule-sample" aria-label="예를 들어 당근은 ㄷ, ㅏ, ㅇ, ㄱ, ㅡ, ㄴ 여섯 칸이에요."><span>당근</span><span aria-hidden="true">→</span><span class="sample-cells"><i aria-hidden="true">ㄷ</i><i aria-hidden="true">ㅏ</i><i aria-hidden="true">ㅇ</i><i aria-hidden="true">ㄱ</i><i aria-hidden="true">ㅡ</i><i aria-hidden="true">ㄴ</i></span></p></header><ol class="board" aria-label="시도 기록"></ol><div class="key"><span>제자리</span><span>다른 자리</span><span>없음</span></div><div class="jamo-keys" role="group" aria-label="제출한 자모 기록"></div><form class="guess"><input aria-label="추측할 낱말" maxlength="8" autocomplete="off" spellcheck="false" required><button>확인</button></form><div class="guess-count" role="meter" aria-label="사용한 기회" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div><p role="status" class="game-status"></p><button type="button" class="six-share" hidden>결과 복사</button><textarea class="share-text" aria-label="복사할 결과" readonly hidden></textarea></div><div class="seal-game" lang="ko" hidden>
+<section class="inside" id="games" hidden><svg class="clip" aria-hidden="true" viewBox="-2 -6 111 84"><use href="#shell-seal"/></svg><div class="controls"><button class="close" aria-label="창 닫기" title="닫기"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M3 3l6 6m0-6L3 9"/></svg></span></button><button class="min" aria-label="최소화" title="최소화"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8"/></svg></span></button><button class="zoom" aria-label="확대 또는 복원" aria-pressed="false" title="확대 또는 복원"><span class="control-dot" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8M6 2v8"/></svg></span></button></div><h2 tabindex="-1">Games</h2><div class="pane"><nav class="game-library" aria-label="게임 목록"><a href="#games/six" style="--fill:#a5d4f2;--tab:#7daaca"><svg viewBox="0 0 36 30" aria-hidden="true" shape-rendering="crispEdges"><path fill="#574454" d="M2 3h12v2h3v2h16v2h2v18h-2v2H2v-2H0V5h2z"/><path fill="var(--tab)" d="M2 5h11v2h3v2h16v4H2z"/><path fill="#fff6eb" d="M4 10h26v6H4z"/><path fill="var(--fill)" d="M2 13h31v13H2z"/><path fill="var(--tab)" d="M3 24h29v3H3z"/><path fill="#fff9f2" d="M4 14h25v1H4z"/></svg><span>오늘의 여섯 칸</span></a><a href="#games/2048" style="--fill:#f5c4cf;--tab:#c18a9b"><svg viewBox="0 0 36 30" aria-hidden="true" shape-rendering="crispEdges"><path fill="#574454" d="M2 3h12v2h3v2h16v2h2v18h-2v2H2v-2H0V5h2z"/><path fill="var(--tab)" d="M2 5h11v2h3v2h16v4H2z"/><path fill="#fff6eb" d="M4 10h26v6H4z"/><path fill="var(--fill)" d="M2 13h31v13H2z"/><path fill="var(--tab)" d="M3 24h29v3H3z"/><path fill="#fff9f2" d="M4 14h25v1H4z"/></svg><span>2048</span></a><a href="#games/seals" style="--fill: #b6e4d2;--tab:#80b6a7"><svg viewBox="0 0 36 30" aria-hidden="true" shape-rendering="crispEdges"><path fill="#574454" d="M2 3h12v2h3v2h16v2h2v18h-2v2H2v-2H0V5h2z"/><path fill="var(--tab)" d="M2 5h11v2h3v2h16v4H2z"/><path fill="#fff6eb" d="M4 10h26v6H4z"/><path fill="var(--fill)" d="M2 13h31v13H2z"/><path fill="var(--tab)" d="M3 24h29v3H3z"/><path fill="#fff9f2" d="M4 14h25v1H4z"/></svg><span><span class="seal-title">무너지지마<span class="seal-emoji" aria-hidden="true">‼💢</span></span></span></a><a href="#games/clay" style="--fill:#efd49f;--tab:#bb976a"><svg viewBox="0 0 36 30" aria-hidden="true" shape-rendering="crispEdges"><path fill="#574454" d="M2 3h12v2h3v2h16v2h2v18h-2v2H2v-2H0V5h2z"/><path fill="var(--tab)" d="M2 5h11v2h3v2h16v4H2z"/><path fill="#fff6eb" d="M4 10h26v6H4z"/><path fill="var(--fill)" d="M2 13h31v13H2z"/><path fill="var(--tab)" d="M3 24h29v3H3z"/><path fill="#fff9f2" d="M4 14h25v1H4z"/></svg><span>오늘도 누룽지</span></a></nav><div class="clay-game" hidden><a class="games-back" href="#games">‹ 게임 목록</a><header class="game-intro"><h3 tabindex="-1">오늘도 누룽지</h3><p>꾹 누르고, 잡은 채로 쭈욱.</p></header>
+<button type="button" class="clay-pad" aria-label="꿀빛 말랑이. 잡아당기거나 스페이스 바를 꾹 눌러 보세요."><canvas aria-hidden="true"></canvas></button></div><div class="word-game" lang="ko" hidden><a class="games-back" href="#games">‹ 게임 목록</a><header class="game-intro"><h3 tabindex="-1">오늘의 여섯 칸</h3><p class="rule-sample" aria-label="예를 들어 당근은 ㄷ, ㅏ, ㅇ, ㄱ, ㅡ, ㄴ 여섯 칸이에요."><span>당근</span><span aria-hidden="true">→</span><span class="sample-cells"><i aria-hidden="true">ㄷ</i><i aria-hidden="true">ㅏ</i><i aria-hidden="true">ㅇ</i><i aria-hidden="true">ㄱ</i><i aria-hidden="true">ㅡ</i><i aria-hidden="true">ㄴ</i></span></p></header><ol class="board" aria-label="시도 기록"></ol><div class="key"><span>제자리</span><span>다른 자리</span><span>없음</span></div><div class="jamo-keys" role="group" aria-label="제출한 자모 기록"></div><form class="guess"><input aria-label="추측할 낱말" maxlength="8" autocomplete="off" spellcheck="false" required><button>확인</button></form><div class="guess-count" role="meter" aria-label="사용한 기회" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div><p role="status" class="game-status"></p><button type="button" class="six-share" hidden>결과 복사</button><textarea class="share-text" aria-label="복사할 결과" readonly hidden></textarea></div><div class="seal-game" lang="ko" hidden>
   <a class="games-back" href="#games">‹ 게임 목록</a>
   <header class="game-intro"><h3 tabindex="-1"><span class="seal-title">무너지지마<span class="seal-emoji" aria-hidden="true">‼💢</span></span></h3><p class="rule-sample">드래그해서 합이 10이 되면 ... 어라?<br>그냥 동그라미일까?</p></header>
   <div class="seal-stats"><span>점수 <b>0</b></span><output>합 0</output><time>2:00</time></div>
@@ -1055,56 +1055,100 @@ placeOnGround();
 </script><script>
 (() => {
   const pad = document.querySelector('.clay-pad');
-  const svg = pad.querySelector('svg');
-  const shape = pad.querySelector('.clay-shape');
-  const pin = pad.querySelector('.clay-pin');
-  const marks = pad.querySelector('.clay-marks');
-  const fingers = new Map();
+  const canvas = pad.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const grips = new Map();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let frame = 0, started = 0, released = 0, press = 0, lean = 0, stretch = 0, keyboard = false;
-  function point(event, element) {
-    return new DOMPoint(event.clientX,event.clientY).matrixTransform(element.getScreenCTM().inverse());
+  const vertices = Array.from({length:64}, (_,i) => {
+    const angle = 2*Math.PI*i/64;
+    const y = 91+42*Math.sin(angle);
+    const x = 150+64*Math.cos(angle)*(1+.07*Math.sin(angle));
+    return {x,y,px:x,py:y,vx:0,vy:0};
+  });
+  let frame=0, previous=0, scale=1, ox=0, oy=0;
+  function size() {
+    const box=canvas.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    const ratio=Math.min(devicePixelRatio||1,3);
+    canvas.width=Math.round(box.width*ratio);
+    canvas.height=Math.round(box.height*ratio);
+    scale=Math.min(box.width/300,box.height/165);
+    ox=(box.width-300*scale)/2; oy=(box.height-165*scale)/2;
+    ctx.setTransform(ratio*scale,0,0,ratio*scale,ratio*ox,ratio*oy);
+    paint();
   }
-  function dent(x,y) {
-    const body = document.getElementById('seal-body');
-    if (!body.isPointInFill(new DOMPoint(x,y))) return;
-    const mark = document.createElementNS('http://www.w3.org/2000/svg','ellipse');
-    for (const [key,value] of Object.entries({cx:x,cy:y,rx:3.3,ry:1.9,fill:'#d8c7ba',opacity:0.65})) mark.setAttribute(key,value);
-    marks.append(mark);
-    mark.animate([{opacity:.65},{opacity:.4,offset:.55},{opacity:0}],{duration:1600}).onfinish = () => mark.remove();
+  function outline(){
+    const path=new Path2D(), last=vertices.at(-1), first=vertices[0];
+    path.moveTo((last.px+first.px)/2,(last.py+first.py)/2);
+    vertices.forEach((p,i)=>{
+      const n=vertices[(i+1)%vertices.length];
+      path.quadraticCurveTo(p.px,p.py,(p.px+n.px)/2,(p.py+n.py)/2);
+    });
+    path.closePath(); return path;
   }
-  function wake() { if (!frame) frame = requestAnimationFrame(draw); }
-  function draw(now) {
-    frame = 0;
-    const held = keyboard || fingers.size > 0;
-    const points = [...fingers.values()];
-    const dx = points.length ? points.reduce((sum,p)=>sum+p.x-p.startX,0)/points.length : 0;
-    const spread = points.length > 1 ? Math.abs(points[0].x-points[1].x)-Math.abs(points[0].startX-points[1].startX) : 0;
-    const age = now-released;
-    const bounce = reduced.matches ? 0 : .15*Math.exp(-Math.max(0,age-110)/115)*Math.sin(Math.max(0,age-110)/40);
-    const goal = held ? Math.min(1,.2+(now-started)/850) : age<110 ? press : -bounce;
-    press += (goal-press)*.22;
-    lean += (Math.max(-25,Math.min(25,dx*.65))-lean)*.25;
-    stretch += (Math.min(.29,(Math.abs(dx)+Math.max(0,spread))*.007)-stretch)*.25;
-    shape.setAttribute('transform','translate('+(53+lean*.35)+' 74) skewX('+(-lean*.5)+') scale('+(1+press*.28+stretch)+' '+(1-press*.65-stretch*.2)+') translate(-53 -74)');
-    const lift = !held && age<280 && !reduced.matches ? -9*Math.sin(Math.PI*age/280) : 0;
-    pin.setAttribute('transform','translate(0 '+lift+')');
-    if (held || age<800 || Math.abs(lean)+Math.abs(stretch)+Math.abs(press)>.005) wake();
+  function glow(x,y,rx,ry,colors,angle=0){
+    ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(rx,ry);
+    const ink=ctx.createRadialGradient(0,0,0,0,0,1);
+    colors.forEach(([offset,color])=>ink.addColorStop(offset,color));
+    ctx.fillStyle=ink;ctx.fillRect(-1,-1,2,2);ctx.restore();
   }
-  function start() { if (!keyboard && !fingers.size) started=performance.now(); wake(); }
-  function release() { if (!keyboard && !fingers.size) released=performance.now(); wake(); }
-  pad.onpointerdown = e => {
-    if (e.button!==0) return;
-    const local=point(e,shape);
-    if(!document.getElementById('seal-body').isPointInFill(local)) return;
-    start(); const p=point(e,svg); fingers.set(e.pointerId,{startX:p.x,x:p.x});
-    pad.setPointerCapture(e.pointerId); dent(local.x,local.y);
+  function paint(){
+    ctx.save();ctx.resetTransform();ctx.clearRect(0,0,canvas.width,canvas.height);ctx.restore();
+    const top=vertices[48],left=vertices[32],right=vertices[0],base=vertices[16];
+    const path=outline(), height=Math.max(15,base.py-top.py);
+    glow(150,135,68,8,[[0,'#a7815260'],[.65,'#b9956938'],[1,'#b9956900']]);
+    ctx.save();ctx.clip(path);
+    const skin=ctx.createLinearGradient(0,top.py,0,top.py+height);
+    [[0,'#fff1b7'],[.24,'#ffdf92'],[.63,'#f5bd69'],[.89,'#dda15d'],[1,'#f6cb87']].forEach(([a,c])=>skin.addColorStop(a,c));
+    ctx.fillStyle=skin;ctx.fillRect(-300,-300,900,800);
+    const shine=vertices[43], width=Math.max(18,right.px-left.px);
+    glow(shine.px+width*.10,shine.py+height*.16,width*.19,height*.105,[[0,'#fffdf4ed'],[.5,'#fff7d8bd'],[1,'#fff5cd00']],-.32);
+    glow(right.px-width*.20,base.py-height*.21,width*.17,height*.13,[[0,'#fff0b78c'],[1,'#fff0b700']],-.45);
+    for(const g of grips.values()){
+      const depth=g.press;
+      glow(g.x,g.y,13+7*depth,7+3*depth,[[0,'rgba(150,84,32,'+(.3*depth)+')'],[1,'#bf823900']]);
+      glow(g.x,g.y+5,10,3,[[0,'rgba(255,250,221,'+(.58*depth)+')'],[1,'#fffadd00']]);
+    }
+    ctx.restore();
+  }
+  function tick(now){
+    frame=0;
+    const dt=Math.min(2,Math.max(.25,(now-previous)/16.67||1));previous=now;
+    for(const g of grips.values())g.press=Math.min(1,.2+(now-g.start)/670);
+    let moving=false;
+    for(const p of vertices){
+      let x=p.x,y=p.y;
+      for(const g of grips.values()){
+        const dx=g.x-g.ax,dy=g.y-g.ay;
+        const influence=Math.exp(-((p.x-g.ax)**2+(p.y-g.ay)**2)/2200);
+        const squash=g.press/(1+Math.hypot(dx,dy)/15);
+        x+=(p.x-150)*.34*squash+dx*influence;
+        y+=(133-p.y)*.58*squash+dy*influence;
+      }
+      const damping=Math.pow(reduced.matches ? .56 : .72,dt);
+      p.vx=(p.vx+(x-p.px)*.17*dt)*damping;
+      p.vy=(p.vy+(y-p.py)*.17*dt)*damping;
+      p.px+=p.vx*dt;p.py+=p.vy*dt;
+      if(Math.abs(x-p.px)+Math.abs(y-p.py)+Math.abs(p.vx)+Math.abs(p.vy)>.025)moving=true;
+    }
+    paint();if(grips.size||moving)frame=requestAnimationFrame(tick);
+  }
+  function wake(){if(!frame){previous=performance.now();frame=requestAnimationFrame(tick);}}
+  function point(e){const b=canvas.getBoundingClientRect();return {x:(e.clientX-b.left-ox)/scale,y:(e.clientY-b.top-oy)/scale};}
+  function grab(id,p){grips.set(id,{...p,ax:p.x,ay:p.y,press:.2,start:performance.now()});wake();}
+  pad.onpointerdown=e=>{
+    if(e.button!==0)return;
+    const p=point(e);
+    ctx.save();ctx.resetTransform();const inside=ctx.isPointInPath(outline(),p.x,p.y);ctx.restore();
+    if(!inside)return;pad.setPointerCapture(e.pointerId);grab(e.pointerId,p);
   };
-  pad.onpointermove = e => {const p=fingers.get(e.pointerId); if(p)p.x=point(e,svg).x;};
-  pad.onlostpointercapture = e => {if(fingers.delete(e.pointerId))release();};
-  pad.onkeydown = e => {if(e.code!=='Space' && e.code!=='Enter')return; e.preventDefault(); if(!keyboard){start();keyboard=true;dent(53,27);}};
-  pad.onkeyup = e => {if(e.code==='Space'||e.code==='Enter'){e.preventDefault();keyboard=false;release();}};
-  function reset(){keyboard=false;fingers.clear();cancelAnimationFrame(frame);frame=press=lean=stretch=0;shape.removeAttribute('transform');pin.removeAttribute('transform');marks.replaceChildren();}
-  window.addEventListener('hashchange',reset);window.addEventListener('blur',reset);pad.addEventListener('blur',()=>{if(keyboard)reset();});
+  pad.onpointermove=e=>{const g=grips.get(e.pointerId);if(g){const p=point(e);g.x=Math.max(8,Math.min(292,p.x));g.y=Math.max(8,Math.min(157,p.y));}};
+  pad.onlostpointercapture=e=>{grips.delete(e.pointerId);wake();};
+  pad.onkeydown=e=>{if(['Space','Enter'].includes(e.code)){e.preventDefault();if(!grips.has('key'))grab('key',{x:150,y:79});}};
+  pad.onkeyup=e=>{if(['Space','Enter'].includes(e.code)){e.preventDefault();grips.delete('key');wake();}};
+  function reset(){grips.clear();cancelAnimationFrame(frame);frame=0;for(const p of vertices){p.px=p.x;p.py=p.y;p.vx=p.vy=0;}paint();}
+  window.addEventListener('blur',reset);window.addEventListener('hashchange',reset);
+  pad.addEventListener('blur',()=>{if(grips.delete('key'))wake();});
+  new ResizeObserver(size).observe(canvas);size();
 })();
 </script></body></html>
